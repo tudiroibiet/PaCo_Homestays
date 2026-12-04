@@ -1,7 +1,7 @@
 # Pà Cò — Website du lịch cộng đồng
 
 Website tĩnh (chỉ HTML, CSS, JavaScript), **không có backend và cơ sở dữ liệu**.
-Giao diện theo phong cách cổng du lịch HanoiGo, gồm nền giấy kem, màu đỏ sơn mài và font Playfair Display kết hợp Inter.
+Giao diện theo phong cách cổng du lịch HanoiGo, gồm nền sương sớm (`#f5f4ee`), màu xanh rừng (`#3f6f52`) kết hợp vàng đất (`#c4954a`) và font `Playfair Display` kết hợp `Inter`.
 Đặt phòng được quản lý thủ công: khách bấm vào số điện thoại để nhắn **Zalo** cho chủ nhà.
 
 ## Cách chạy
@@ -12,7 +12,7 @@ Nếu dùng VS Code, có thể cài tiện ích **Live Server**, chuột phải 
 ## Cấu trúc thư mục
 
 ```
-homestay/
+homestayTestForntend/
 ├── index.html                  Trang chủ
 ├── pages/
 │   ├── di-san.html             Danh sách di sản (lọc theo chủ đề)
@@ -44,7 +44,7 @@ homestay/
     │   │   ├── zalo.js         Link Zalo, gọi điện, gửi tin nhắn
     │   │   ├── cards.js        Mẫu thẻ homestay, thẻ di sản
     │   │   └── layout.js       Header, menu, footer dùng chung cho mọi trang
-    │   └── pages/              Code riêng của từng trang
+    │   └── pages/              Code riêng của từng trang (home, stays, stay-detail, heritage-*, seasons, planner, map)
     └── images/                 Để ảnh thật vào đây
 ```
 
@@ -59,7 +59,7 @@ homestay/
 | Thêm hoặc sửa bài di sản | `assets/js/data/heritage.js` |
 | Đổi màu cả website | `assets/css/variables.css` |
 | Đổi tên hoặc thứ tự menu | `assets/js/core/layout.js`, mảng `NAV` |
-| Sửa nội dung trang Chợ phiên | Sửa thẳng trong `pages/cho-phien.html` |
+| Sửa nội dung trang Chợ phiên | Sửa thẳng trong `pages/cho-phien.html` (lưu ý mục liên hệ cuối cột phải đang ghi cứng số Zalo) |
 
 ## Thêm ảnh thật
 
@@ -74,7 +74,7 @@ homestay/
 ## Zalo hoạt động thế nào?
 
 - Mỗi số điện thoại là một link `https://zalo.me/<số>`. Trên điện thoại, link này mở app Zalo; trên máy tính, nó mở Zalo PC hoặc Zalo Web.
-- Zalo không cho điền sẵn nội dung tin nhắn qua link. Vì vậy, khi khách bấm **"Gửi yêu cầu qua Zalo"**, trang sẽ **sao chép sẵn tin nhắn** (tên phòng, ngày nhận và trả, số khách, tạm tính) rồi mở Zalo. Khách chỉ cần **dán** vào khung chat và gửi.
+- Zalo không cho điền sẵn nội dung tin nhắn qua link. Vì vậy, khi khách bấm **"Gửi yêu cầu qua Zalo"** (hoặc **"Gửi qua Zalo"** / **"Nhận cẩm nang qua Zalo"**), trang sẽ mở hộp thoại xem trước tin nhắn, sau đó bấm **"Sao chép & mở Zalo"** để **sao chép sẵn nội dung** (tên phòng, ngày nhận và trả, số khách, tạm tính hoặc lịch trình) rồi mở Zalo. Khách chỉ cần **dán** vào khung chat và gửi.
 - Tài khoản Zalo của chủ nhà cần bật cho phép người lạ nhắn tin.
 
 > Toàn bộ số điện thoại, tên chủ nhà và giá trong dữ liệu mẫu là **giả lập**. Hãy thay bằng thông tin thật.
