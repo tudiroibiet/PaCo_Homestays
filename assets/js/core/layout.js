@@ -33,7 +33,7 @@ window.PACO = window.PACO || {};
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="${P.url("index.html")}">
-        <span class="brand-mark">P</span>
+        <span class="brand-mark"><img src="${P.url("assets/images/logo.jpg")}" alt="Logo ${P.esc(site.name)}"></span>
         <span class="brand-text">${site.name}<small>${site.slogan}</small></span>
       </a>
       <nav class="main-nav" aria-label="Menu chính">${navLinks}</nav>
