@@ -15,8 +15,8 @@ Nếu dùng VS Code, có thể cài tiện ích **Live Server**, chuột phải 
 homestayTestForntend/
 ├── index.html                  Trang chủ
 ├── pages/
-│   ├── di-san.html             Danh sách di sản (lọc theo chủ đề)
-│   ├── di-san-chi-tiet.html    Bài viết chi tiết một di sản (?id=...)
+│   ├── di-san.html             Danh sách điểm đến (lọc theo chủ đề)
+│   ├── di-san-chi-tiet.html    Chi tiết một điểm đến: chi phí, liên hệ, chỉ đường (?id=...)
 │   ├── cho-phien.html          Chợ phiên (nội dung viết thẳng trong HTML)
 │   ├── bon-mua.html            Bốn mùa và lịch 12 tháng
 │   ├── luu-tru.html            Danh sách homestay
@@ -34,7 +34,7 @@ homestayTestForntend/
     │   ├── data/               DỮ LIỆU: sửa nội dung ở đây
     │   │   ├── site.js         Hotline, địa chỉ, 4 thông số trang chủ
     │   │   ├── homestays.js    Danh sách homestay, số Zalo, giá phòng
-    │   │   ├── heritage.js     Di sản, ẩm thực, thiên nhiên
+    │   │   ├── heritage.js     Điểm đến: thiên nhiên, trải nghiệm, ẩm thực, lễ hội
     │   │   ├── seasons.js      Bốn mùa và lịch 12 tháng
     │   │   └── itinerary.js    Dữ liệu công cụ lên lịch trình
     │   ├── core/               Phần dùng chung (thường không cần sửa)

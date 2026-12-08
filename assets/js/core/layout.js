@@ -10,7 +10,7 @@ window.PACO = window.PACO || {};
   // ----- Menu chính (sửa tên / thêm trang tại đây) -----
   const NAV = [
     { key: "home", label: "Khám phá", href: "index.html", icon: "home" },
-    { key: "di-san", label: "Di sản", href: "pages/di-san.html", icon: "landmark" },
+    { key: "di-san", label: "Điểm đến", href: "pages/di-san.html", icon: "pin" },
     { key: "cho-phien", label: "Chợ phiên", href: "pages/cho-phien.html", icon: "basket" },
     { key: "bon-mua", label: "Bốn mùa", href: "pages/bon-mua.html", icon: "sun" },
     { key: "luu-tru", label: "Lưu trú", href: "pages/luu-tru.html", icon: "bed" },
@@ -19,7 +19,7 @@ window.PACO = window.PACO || {};
   ];
 
   // ----- Thanh tab dưới đáy (chỉ hiện trên điện thoại) -----
-  const TABS = ["home", "luu-tru", "hanh-trinh", "ban-do"];
+  const TABS = ["home", "di-san", "luu-tru", "hanh-trinh", "ban-do"];
 
   const page = document.body.dataset.page || "";
   const site = P.site;

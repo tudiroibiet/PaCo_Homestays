@@ -1,179 +1,377 @@
 /* =========================================================
-   DI SẢN · VĂN HÓA · THIÊN NHIÊN · ẨM THỰC
-   Mỗi mục là 1 thẻ ở trang Di sản và 1 trang chi tiết.
-   - category : van-hoa | thien-nhien | am-thuc
+   ĐIỂM ĐẾN · THAM QUAN · VUI CHƠI · KHÁM PHÁ
+   Mỗi mục là 1 thẻ ở trang Điểm đến và 1 trang chi tiết.
+   - category : thien-nhien | van-hoa | am-thuc | le-hoi
    - body     : các đoạn văn của bài viết
-   - quote    : câu trích dẫn (có thể bỏ)
-   - glossary : "Chú giải thực địa" ở cột bên phải
-   - contact  : (tùy chọn) người liên hệ tại địa điểm — bấm số sẽ mở Zalo
+   - prices   : (tùy chọn) bảng chi phí tham khảo { label, value }
+   - contacts : (tùy chọn) nơi tổ chức / liên hệ — bấm số sẽ mở Zalo
+   - mapQuery : tên địa điểm để tìm trên Google Maps (bản đồ & chỉ đường)
+   - coords   : tọa độ gần đúng, dùng để gợi ý homestay ở gần
+   - quote / glossary : (tùy chọn) trích dẫn, chú giải
    ========================================================= */
 window.PACO = window.PACO || {};
 
 PACO.heritageCategories = [
   { key: "all", label: "Tất cả" },
-  { key: "van-hoa", label: "Văn hóa Mông" },
   { key: "thien-nhien", label: "Thiên nhiên" },
+  { key: "van-hoa", label: "Trải nghiệm văn hóa" },
   { key: "am-thuc", label: "Ẩm thực" },
+  { key: "le-hoi", label: "Lễ hội · Chợ đêm" },
 ];
 
+// Nơi tổ chức các workshop trải nghiệm (dùng chung nhiều mục)
+const MONG_SPACE = { name: "Mông Space", phone: "0369947995" };
+const A_PAO = { name: "A Páo Homestay", phone: "0352576808" };
+const Y_SAO = { name: "Homestay Y Sao", phone: "0977378288" };
+
 PACO.heritage = [
+  {
+    id: "bien-may",
+    category: "thien-nhien",
+    title: "Camping, check-in biển mây kỳ ảo",
+    place: "Cổng Trời Hang Kia · Đỉnh Sảm Thà · Pà Khôm – Thung Mài",
+    schedule: "Đẹp nhất tháng 10 – tháng 4 · lúc bình minh",
+    tone: "mist",
+    image: "",
+    summary:
+      "Dựng lều trên sườn núi hơn 1.200 m, đốt lửa trại dưới trời sao và thức dậy giữa biển mây trắng bồng bềnh.",
+    body: [
+      "Nằm ở độ cao hơn 1.200 m so với mực nước biển, Pà Cò không chỉ níu chân du khách bởi nét văn hóa bản địa mộc mạc của đồng bào người Mông, mà còn là “thiên đường săn mây” hoang sơ bậc nhất vùng Tây Bắc.",
+      "Hãy tạm gác lại những ồn ào phố thị để dựng một chiếc lều nhỏ trên sườn núi, đốt lửa trại bập bùng dưới bầu trời đầy sao và lắng nghe tiếng gió ngàn thì thầm.",
+      "Khi bình minh vừa ló rạng, chỉ cần kéo nhẹ khóa lều, cả một biển mây trắng xóa, bồng bềnh sẽ ùa vào tầm mắt. Từng lớp mây cuồn cuộn trôi qua những triền đồi, ôm ấp lấy bản làng ẩn hiện phía xa, tạo nên một khung cảnh kỳ vĩ tựa chốn bồng lai tiên cảnh.",
+    ],
+    glossary: [
+      { term: "Cổng Trời Hang Kia", tag: "Điểm săn mây", desc: "Khu vực săn mây có bán vé vào cổng, khoảng 30.000 VNĐ/người, đã gồm đồ uống đơn giản." },
+      { term: "Đỉnh núi Sảm Thà", tag: "Điểm săn mây", desc: "Đỉnh núi cao, tầm nhìn rộng bao quát thung lũng." },
+      { term: "Cung đường Pà Khôm – Thung Mài", tag: "Điểm săn mây", desc: "Cung đường đẹp, có điểm săn mây bản Thung Mài." },
+    ],
+    prices: [{ label: "Vé Cổng Trời Hang Kia", value: "~30.000 VNĐ/người (kèm đồ uống)" }],
+    mapQuery: "Săn Mây Hang Kia",
+    coords: { lat: 20.7462, lng: 104.8862 },
+  },
+  {
+    id: "bao-ton-hang-kia",
+    category: "thien-nhien",
+    title: "Khu bảo tồn thiên nhiên Hang Kia – Pà Cò",
+    place: "Hang Kia – Pà Cò",
+    schedule: "Quanh năm · mây đẹp tháng 10 – tháng 4",
+    tone: "tea",
+    image: "",
+    summary:
+      "“Viên ngọc xanh” giữa núi rừng Tây Bắc: rừng nguyên sinh trên núi đá vôi, lan rừng quý hiếm và những cung trekking xanh mướt.",
+    body: [
+      "Nằm ở độ cao hơn 1.000 m so với mực nước biển, Khu bảo tồn thiên nhiên Hang Kia – Pà Cò là một “viên ngọc xanh” hoang sơ và đầy mê hoặc giữa núi rừng Tây Bắc.",
+      "Không chỉ sở hữu hệ sinh thái rừng nguyên sinh trên núi đá vôi đa dạng với nhiều loài động, thực vật và lan rừng quý hiếm, nơi đây còn là điểm hẹn lý tưởng cho những tín đồ yêu thiên nhiên và đam mê khám phá.",
+      "Ghé thăm vào những buổi sớm mai từ tháng 10 đến tháng 4 năm sau, du khách sẽ được chiêm ngưỡng biển mây bồng bềnh ôm trọn những dãy núi trùng điệp, chinh phục đỉnh núi hùng vĩ hay trekking xuyên qua những cung đường mòn ngập tràn sắc xanh.",
+      "Khí hậu se lạnh, trong lành quanh năm cùng vẻ đẹp nguyên bản, tĩnh lặng biến nơi đây thành trạm dừng chân hoàn hảo để tạm gác lại nhịp sống ồn ào và hòa mình trọn vẹn vào thiên nhiên.",
+    ],
+    mapQuery: "Khu bảo tồn thiên nhiên Hang Kia Pà Cò",
+    coords: { lat: 20.7435, lng: 104.8975 },
+  },
+  {
+    id: "thac-tat-nang",
+    category: "thien-nhien",
+    title: "Thác Tạt Nàng",
+    place: "Km 17.5 QL6 cũ, giáp ranh Pà Cò và xã Chiềng Yên (Vân Hồ, Sơn La)",
+    schedule: "Quanh năm",
+    tone: "snow",
+    image: "",
+    summary:
+      "Dòng thác trắng xóa giữa đại ngàn xanh thẳm — vẻ đẹp hoang sơ, thơ mộng và mát lành quanh năm.",
+    body: [
+      "Ẩn mình giữa đại ngàn xanh thẳm thuộc vùng giáp ranh Pà Cò – Mai Châu và Vân Hồ, Thác Tạt Nàng hiện lên đầy hùng vĩ với dòng nước từ trên cao đổ xuống, tạo thành một màn bọt trắng xóa tung bay giữa không gian núi rừng tĩnh lặng.",
+      "Âm thanh thác đổ ào ào hòa quyện cùng tiếng chim rừng ríu rít tạo nên một bản giao hưởng tự nhiên sống động, đánh thức mọi giác quan của du khách ngay từ những bước chân đầu tiên.",
+      "Không chỉ gây ấn tượng bởi vẻ đẹp nguyên bản, không gian quanh chân thác còn trong lành, mát mẻ quanh năm — điểm dừng chân lý tưởng để thả hồn thư giãn và lưu lại những khung hình check-in đầy chất thơ.",
+    ],
+    mapQuery: "Thác Tạt Nàng",
+    coords: { lat: 20.7705, lng: 104.8650 },
+  },
+  {
+    id: "vuon-man",
+    category: "thien-nhien",
+    title: "Vườn mận của người dân bản địa",
+    place: "Thung lũng Tà Xông A, Tà Xồ, Thung A Láng",
+    schedule: "Hoa: tháng 1 – 2 · Quả chín: tháng 5 – 6",
+    tone: "snow",
+    image: "",
+    summary:
+      "Vườn mận cổ thụ gốc rêu phong, sắc hoa đào và nương chè quanh nếp nhà sàn gỗ — góc Pà Cò tĩnh lặng, ít người biết.",
+    body: [
+      "Rời xa sự ồn ào của những điểm du lịch đông đúc, các thung lũng Tà Xông A, Tà Xồ và Thung A Láng mang đến một góc nhìn hoàn toàn khác biệt và tĩnh lặng của vùng cao Pà Cò.",
+      "Nơi đây sở hữu những vườn mận cổ thụ gốc rêu phong, đan xen cùng sắc hồng hoa đào và những nương chè xanh mướt quanh nếp nhà sàn gỗ của đồng bào người Mông.",
+      "Dù ghé thăm vào mùa hoa nở trắng xóa dịp đầu xuân (tháng 1 – tháng 2) hay mùa thu hoạch trĩu quả đầu hạ (tháng 5 – tháng 6), du khách đều có thể chậm rãi dạo bước giữa thiên nhiên thuần khiết, hít thở không khí se lạnh và tận hưởng nhịp sống bản địa mộc mạc nhất.",
+      "Đường đi: các thung lũng nằm sâu trong vùng lõi giáp ranh Hang Kia – Pà Cò. Từ UBND xã Pà Cò và chợ Pà Cò, đi theo trục đường chính hướng về Hang Kia khoảng 2 – 3 km là tới lối rẽ vào các thung lũng mận.",
+    ],
+    prices: [
+      { label: "Vào vườn mùa hoa", value: "Miễn phí hoặc 10.000 – 20.000 VNĐ" },
+      { label: "Vào vườn mùa quả chín", value: "20.000 – 30.000 VNĐ (ăn mận tại vườn)" },
+      { label: "Tự hái mận mang về", value: "20.000 – 40.000 VNĐ/kg" },
+      { label: "Thuê trang phục Mông", value: "50.000 – 100.000 VNĐ/bộ" },
+    ],
+    mapQuery: "Chợ Pà Cò",
+    coords: { lat: 20.7405, lng: 104.8960 },
+  },
+  {
+    id: "suoi-nuoc-nong",
+    category: "thien-nhien",
+    title: "Tắm suối nước nóng Bò Ấm",
+    place: "Suối khoáng Bò Ấm",
+    schedule: "Quanh năm",
+    tone: "earth",
+    image: "",
+    summary:
+      "Suối khoáng tự nhiên 35–40°C chảy thẳng từ trong núi — ngâm mình giữa trời xanh, xua tan mệt mỏi sau hành trình.",
+    body: [
+      "Sau hành trình khám phá núi rừng Tây Bắc, không gì tuyệt vời hơn được thả mình vào làn nước ấm áp tại suối nước nóng Bò Ấm.",
+      "Khác với nhiều khu du lịch thương mại hóa, suối khoáng nơi đây vẫn giữ trọn nét mộc mạc, hoang sơ với dòng nước đầu nguồn chảy trực tiếp từ trong núi ra nên vô cùng trong vắt và tinh khiết. Nhiệt độ nước luôn ở mức lý tưởng 35–40°C, giúp xua tan mọi mệt mỏi tức thì.",
+      "Trong không gian mở giữa thiên nhiên, bạn có thể ngâm mình thư giãn không giới hạn thời gian, lắng nghe tiếng chim hót, tiếng gió ngàn và ngắm bầu trời xanh ngắt — điểm dừng chân bình yên để tái tạo năng lượng.",
+    ],
+    prices: [{ label: "Vé tắm suối", value: "30.000 VNĐ/người" }],
+    mapQuery: "Bo Am Hot Springs",
+    coords: { lat: 20.7300, lng: 104.9050 },
+  },
   {
     id: "ve-sap-ong",
     category: "van-hoa",
     title: "Vẽ sáp ong trên vải lanh",
-    place: "Xóm Chà Đáy",
+    place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm",
     tone: "indigo",
     image: "",
     summary:
-      "Từ sợi lanh tự dệt đến những nét sáp ong nóng chảy — nghề thủ công giữ lại ký ức núi rừng của người phụ nữ Mông.",
+      "Ngồi bên bếp than hồng, tự tay chấm từng nét sáp ong nóng chảy lên vải lanh cùng nghệ nhân người Mông.",
     body: [
-      "Từ bao đời nay, người phụ nữ Mông ở Pà Cò học vẽ sáp ong từ khi còn nhỏ. Chiếc bút đồng nhỏ được hơ nóng trên bếp than, chấm vào sáp ong rồi kéo thành những đường hoa văn hình học trên nền vải lanh trắng ngà.",
-      "Sau khi vẽ, tấm vải được nhúng vào thùng chàm hàng chục lần. Phần có sáp giữ nguyên màu trắng, phần còn lại ngả dần sang xanh đen ánh tím. Cuối cùng vải được luộc trong nước sôi để tẩy sáp, lộ ra hoa văn hoàn chỉnh.",
-      "Mỗi hoa văn đều có tên và ý nghĩa riêng: hình xoắn ốc là con ốc nhớ đường về, hình chữ thập là ngã ba chợ phiên, hình răng cưa là dãy núi bao quanh bản.",
+      "Giữa tiết trời se lạnh đặc trưng của vùng cao Pà Cò, ngồi bên bếp than hồng và tự tay chấm từng nét sáp ong nóng chảy lên tấm vải lanh mộc mạc là trải nghiệm văn hóa thủ công đầy tinh tế mà du khách không nên bỏ lỡ.",
+      "Dưới sự hướng dẫn tận tình của các nghệ nhân bản địa, bạn sẽ dùng bút đồng vẽ những họa tiết truyền thống như hình xoáy ốc, chân chim lên vải.",
+      "Sau đó tấm vải được nhuộm chàm và luộc sôi để lớp sáp tan chảy, để lộ ra những đường hoa văn trắng ngà sắc nét nổi bật trên nền vải xanh chàm độc bản.",
     ],
-    quote: {
-      text: "Trên nền vải lanh trắng ngà, từng nét sáp ong nóng chảy không chỉ vẽ nên hoa văn hình học, mà còn giữ lại ký ức về núi rừng và sự kiên nhẫn của người phụ nữ Mông.",
-      source: "Ghi chép điền dã tại xóm Chà Đáy, xã Pà Cò",
-    },
-    glossary: [
-      { term: "Vải lanh (Khuây)", tag: "Chất liệu bản địa", desc: "Sợi lanh tự nhiên dệt tay, bền, thoáng khí, giữ nếp xếp ly và thấm màu chàm sâu hơn vải công nghiệp." },
-      { term: "Cây chàm (Nhuộm lá)", tag: "Sắc xanh truyền thống", desc: "Lá chàm ngâm ủ với vôi tôi tạo thành cao chàm. Vải phải nhúng và phơi hàng chục lần để đạt màu xanh đen ánh tím." },
-      { term: "Bút sáp đồng", tag: "Dụng cụ", desc: "Ngòi đồng gắn cán tre, đầu xẻ rãnh để giữ sáp nóng — mỗi người thường tự làm bút cho tay mình." },
+    prices: [
+      { label: "Gói vẽ sáp ong cơ bản", value: "100.000 – 200.000 VNĐ/người" },
+      { label: "Combo trọn gói (nhuộm chàm, luộc sáp, mang sản phẩm về)", value: "200.000 – 350.000 VNĐ/người" },
     ],
-    contact: { name: "HTX Thổ cẩm Chà Đáy", phone: "0899577004" },
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
     coords: { lat: 20.7428, lng: 104.9048 },
   },
   {
-    id: "cho-phien",
+    id: "nhuom-cham",
     category: "van-hoa",
-    title: "Chợ phiên Pà Cò sáng Chủ Nhật",
-    place: "Trung tâm xã Pà Cò",
-    schedule: "Chủ Nhật hằng tuần",
+    title: "Nhuộm chàm vải",
+    place: "Mông Space · A Páo Homestay",
+    schedule: "Quanh năm",
+    tone: "indigo",
+    image: "",
+    summary:
+      "Khám phá bí quyết tạo sắc xanh thẫm bền bỉ trên váy lanh Mông — từ ủ lá chàm đến nhúng, phơi và luộc sáp.",
+    body: [
+      "Hành trình khám phá văn hóa bản địa tại Pà Cò sẽ thêm phần trọn vẹn khi du khách trực tiếp trải nghiệm nghề nhuộm chàm thủ công truyền thống của đồng bào Mông — bí quyết tạo nên sắc xanh thẫm bền bỉ và đặc trưng trên từng nếp váy lanh.",
+      "Dưới sự hướng dẫn của các nghệ nhân địa phương, bạn sẽ tận mắt tìm hiểu quy trình ủ lá chàm tươi với nước vôi tạo cao chàm tự nhiên, tự tay nhúng từng tấm vải vào chum nước chàm nhiều lần rồi đem phơi nắng để sắc xanh dần lên màu sâu thẳm.",
+      "Bạn cũng được khám phá công đoạn luộc sôi giúp hoa văn vẽ sáp ong hiện lên sắc nét trên nền vải chàm.",
+    ],
+    prices: [
+      { label: "Nhuộm chàm cơ bản", value: "150.000 – 250.000 VNĐ/người" },
+      { label: "Combo vẽ sáp ong + nhuộm chàm hoàn thiện", value: "200.000 – 350.000 VNĐ/người" },
+    ],
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
+  },
+  {
+    id: "giay-giang",
+    category: "van-hoa",
+    title: "Làm giấy giang thủ công",
+    place: "Mông Space · A Páo Homestay",
+    schedule: "Quanh năm",
+    tone: "earth",
+    image: "",
+    summary:
+      "Tự tay seo tờ giấy giang — loại “giấy thiêng” gắn với đời sống tín ngưỡng lâu đời của đồng bào Mông.",
+    body: [
+      "Đến với vùng cao Pà Cò, du khách còn có cơ hội khám phá nghề làm giấy giang thủ công — loại “giấy thiêng” gắn liền với đời sống tín ngưỡng và văn hóa lâu đời của đồng bào Mông.",
+      "Dưới sự hướng dẫn tỉ mỉ của các nghệ nhân bản địa, bạn sẽ tìm hiểu quy trình kỳ công: chọn những cây giang bánh tẻ, chẻ nhỏ nấu cùng tro bếp và nước vôi rồi ủ mềm, đập dập thành bột mịn.",
+      "Tiếp đó bạn trực tiếp dùng khung lưới gỗ seo giấy trong bể nước và đem phơi khô dưới nắng vùng cao để tạo ra những tờ giấy mộc mạc, dẻo dai và thơm mùi tự nhiên.",
+    ],
+    prices: [{ label: "Workshop trọn gói", value: "100.000 – 200.000 VNĐ/người" }],
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
+  },
+  {
+    id: "gia-banh-day",
+    category: "van-hoa",
+    title: "Giã bánh dày",
+    place: "Mông Space · A Páo Homestay",
+    schedule: "Quanh năm · rộn ràng nhất dịp Tết Mông",
     tone: "dusk",
     image: "",
     summary:
-      "Phiên chợ tuần duy nhất của cụm xã Hang Kia – Pà Cò, nơi người dân bốn phương sườn núi mang nông sản về trao đổi.",
+      "Cầm chày gỗ giã xôi nếp nương, nặn bánh tròn đầy và thưởng thức ngay khi còn nóng với mật ong rừng.",
     body: [
-      "Nếu muốn cảm nhận rõ nhất mạch đập của vùng đất này, hãy thức dậy từ năm giờ sáng ngày Chủ Nhật. Chợ phiên Pà Cò không mang dáng vẻ thương mại ồn ào; đó là nơi người dân mang theo gùi măng tươi, bó cải mèo đẫm sương, vài tấm vải lanh mới nhuộm chàm để trao đổi.",
-      "Chợ cũng là nơi hẹn hò của thanh niên, nơi các cụ già gặp nhau uống bát rượu ngô và hỏi thăm họ hàng sau một tuần lao động trên nương.",
-      "Đến chợ, đừng quên thử bát thắng cố nóng, bánh giầy nếp nương nướng than và mua vài bó chè Shan Tuyết làm quà.",
+      "Trải nghiệm giã bánh dày truyền thống tại Pà Cò mang đến không khí sinh hoạt cộng đồng rộn ràng và đậm đà bản sắc của đồng bào người Mông vùng cao.",
+      "Dưới sự hướng dẫn của người dân bản địa, bạn sẽ tự tay cầm chày gỗ giã nhuyễn những mẻ xôi nếp nương đồ chín thơm lừng trong chiếc cối làm từ thân cây khoét rỗng.",
+      "Sau đó nặn thành từng chiếc bánh tròn đầy — biểu tượng cho mặt trăng, mặt trời và sự ấm no — rồi thưởng thức ngay khi còn nóng hổi, chấm cùng mật ong rừng hoặc đường mật ngọt thanh.",
     ],
-    quote: {
-      text: "Chợ phiên không chỉ để mua bán — đó là nơi cả bản gặp nhau sau một tuần trên nương.",
-      source: "Lời kể của cụ Giàng A Pó, xóm Pà Cò Lớn",
-    },
-    glossary: [
-      { term: "Chợ phiên Chủ Nhật", tag: "Họp từ 05:30 sáng", desc: "Phiên chợ tuần duy nhất của cụm xã Hang Kia – Pà Cò, giữ vai trò kết nối giao thương nông sản và gìn giữ trang phục dân tộc." },
-      { term: "Gùi", tag: "Vật dụng", desc: "Đan bằng tre, mây; người Mông dùng gùi để mang mọi thứ từ nương ngô đến phiên chợ." },
+    prices: [
+      { label: "Theo mẻ (nhóm 5 – 10 người)", value: "300.000 – 500.000 VNĐ/mẻ" },
+      { label: "Theo đầu người", value: "50.000 – 80.000 VNĐ/người" },
     ],
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
+  },
+  {
+    id: "am-thuc-vung-cao",
+    category: "am-thuc",
+    title: "Khám phá ẩm thực vùng cao",
+    place: "Chợ Pà Cò · A Páo Homestay · Homestay Y Sao",
+    schedule: "Chợ: sáng Chủ nhật hằng tuần · Homestay: quanh năm",
+    tone: "dusk",
+    image: "",
+    summary:
+      "Quây quần bên bếp lửa với rượu ngô men lá, gà xương đen, lợn bản nướng, cải mèo và bát thắng cố nóng hổi.",
+    body: [
+      "Hành trình khám phá Pà Cò sẽ trọn vẹn hơn khi du khách thưởng thức ẩm thực vùng cao mộc mạc nhưng đậm đà bản sắc của đồng bào người Mông.",
+      "Giữa tiết trời se lạnh trên độ cao hơn 1.000 m, không gì ấm áp bằng việc quây quần bên bếp lửa hồng, nhâm nhi chén rượu ngô men lá thơm nồng hay rượu mận tự ủ.",
+      "Mâm cơm đặc sản từ nguyên liệu bản địa tươi sạch: gà xương đen chắc thịt, thịt lợn bản nướng giòn bì, cải mèo luộc ngọt thanh, măng rừng xào, xôi nếp nương dẻo thơm và bát thắng cố nóng hổi nghi ngút khói.",
+      "Bạn có thể ăn tại các gian hàng bình dân ở chợ Pà Cò vào sáng Chủ nhật hằng tuần, hoặc đặt mâm tại homestay.",
+    ],
+    prices: [{ label: "Mâm cơm đặc sản", value: "120.000 – 200.000 VNĐ/người/bữa (tùy thực đơn)" }],
+    contacts: [A_PAO, Y_SAO],
+    mapQuery: "Chợ Pà Cò",
     coords: { lat: 20.7375, lng: 104.9144 },
   },
   {
-    id: "bien-may",
-    category: "thien-nhien",
-    title: "Biển mây thung lũng đá vôi",
-    place: "Đồi Pà Khôm – Pà Cò Lớn",
-    schedule: "Tháng 10 – Tháng 4 · 05:30–07:30",
-    tone: "mist",
-    image: "",
-    summary:
-      "Ở độ cao hơn 1.100 m, những sáng se lạnh sau mưa, mây cuộn đầy thung lũng giữa các đỉnh núi đá vôi.",
-    body: [
-      "Pà Cò nằm trên cao nguyên đá vôi ở cửa ngõ Tây Bắc. Chênh lệch nhiệt độ ngày và đêm lớn khiến hơi nước ngưng tụ thành những lớp mây dày phủ kín thung lũng vào sáng sớm.",
-      "Thời điểm đẹp nhất là sau một trận mưa nhỏ, trời quang, gió nhẹ. Bạn nên có mặt ở điểm ngắm trước 5 giờ 30 để thấy mặt trời nhô lên khỏi biển mây.",
-      "Mang theo áo ấm, đèn pin và giày bám tốt vì đường lên đồi có thể trơn do sương.",
-    ],
-    quote: {
-      text: "Mây không đến theo lịch — chỉ người dậy sớm và kiên nhẫn mới gặp.",
-      source: "Kinh nghiệm của các chủ homestay Pà Cò",
-    },
-    glossary: [
-      { term: "Đèo Đá Trắng (Thung Khe)", tag: "Cửa ngõ Quốc lộ 6", desc: "Điểm dừng chân đặc trưng trên đường từ Hà Nội lên Pà Cò, cách trung tâm xã khoảng 28 km đường đèo." },
-      { term: "Sương muối", tag: "Tháng 12 – Tháng 1", desc: "Những đêm nhiệt độ xuống dưới 3°C, sương đóng thành lớp trắng mỏng trên lá cải và mái nhà." },
-    ],
-    coords: { lat: 20.7365, lng: 104.9205 },
-  },
-  {
-    id: "che-shan-tuyet",
-    category: "thien-nhien",
-    title: "Đồi chè Shan Tuyết cổ thụ",
-    place: "Xóm Pà Khôm",
-    schedule: "Thu hái: Tháng 3 – Tháng 9",
+    id: "ngam-chan-la-thuoc",
+    category: "van-hoa",
+    title: "Ngâm chân lá thuốc thảo dược",
+    place: "Mông Space · A Páo Homestay",
+    schedule: "Quanh năm · hợp nhất buổi tối",
     tone: "tea",
     image: "",
     summary:
-      "Những gốc chè trăm tuổi phủ rêu trắng mọc trên sườn núi đá vôi, cho búp chè có lớp lông tơ trắng như tuyết.",
+      "Nước lá rừng nấu từ hàng chục loại thảo mộc — làm ấm cơ thể, phục hồi sức khỏe sau ngày dài leo núi.",
     body: [
-      "Chè Shan Tuyết ở Pà Cò mọc tự nhiên trên sườn núi cao, quanh năm mây mù. Lá chè dày, búp phủ lớp lông tơ trắng — vì thế mới có tên “tuyết”.",
-      "Người Mông hái chè bằng tay, sao trên chảo gang bằng bếp củi. Nước chè vàng sánh, vị chát dịu và hậu ngọt sâu.",
-      "Du khách có thể tham gia một buổi hái và sao chè cùng gia đình bản địa, rồi mang về gói chè tự tay mình làm.",
+      "Sau hành trình chinh phục những cung đường đèo núi hay đi bộ khám phá bản làng, ngâm chân lá thuốc thảo dược của đồng bào người Mông là liệu pháp thư giãn tuyệt vời giúp phục hồi sức khỏe và xua tan mệt mỏi.",
+      "Nước ngâm được đun nấu cầu kỳ từ hàng chục loại lá rừng, rễ cây thảo mộc quý hái trên núi cao, tỏa hương thơm dịu nhẹ giúp lưu thông khí huyết, làm ấm cơ thể giữa tiết trời se lạnh và mang lại giấc ngủ sâu hơn.",
     ],
-    glossary: [
-      { term: "Shan Tuyết", tag: "Giống chè", desc: "Giống chè cổ mọc ở độ cao trên 1.000 m, búp to phủ lông tơ trắng." },
-      { term: "Sao chè chảo gang", tag: "Chế biến thủ công", desc: "Đảo chè liên tục trên chảo nóng để diệt men, giữ hương và màu nước." },
+    prices: [
+      { label: "Ngâm chân", value: "50.000 – 100.000 VNĐ/lượt" },
+      { label: "Kết hợp tắm lá thuốc trọn gói", value: "120.000 – 150.000 VNĐ/lượt" },
     ],
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
+  },
+  {
+    id: "hoa-da-quy",
+    category: "thien-nhien",
+    title: "Check-in ngắm hoa dã quỳ",
+    place: "Chiềng Đi · Đỉnh Pa Phách",
+    schedule: "Tháng 10 – tháng 12",
+    tone: "earth",
+    image: "",
+    summary:
+      "Dải dã quỳ vàng rực dọc đường đèo, hòa cùng sắc xanh bạt ngàn của đồi chè Shan tuyết cổ thụ.",
+    body: [
+      "Mỗi độ thu – đông (khoảng tháng 10 đến tháng 12), vùng cao Pà Cò khoác lên mình vẻ đẹp rực rỡ khi những dải hoa dã quỳ nở vàng rực dọc các cung đường đèo, hòa quyện cùng sắc xanh mướt của những đồi chè cổ thụ và chè Shan tuyết.",
+      "Trong tiết trời se lạnh, nắng hanh vàng nhẹ, du khách có thể thong thả dạo bước giữa các luống chè uốn lượn theo triền núi để săn những bức ảnh check-in thơ mộng.",
+      "Kết hợp trải nghiệm tự tay hái chè và sao chè thủ công cùng đồng bào người Mông bản địa.",
+    ],
+    mapQuery: "Đỉnh Pa Phách",
+    coords: { lat: 20.7520, lng: 104.9300 },
+  },
+  {
+    id: "det-vai-theu",
+    category: "van-hoa",
+    title: "Dệt vải lanh & thêu thổ cẩm",
+    place: "Mông Space · A Páo Homestay",
+    schedule: "Quanh năm",
+    tone: "indigo",
+    image: "",
+    summary:
+      "Từ tước sợi lanh, se sợi đến ngồi bên khung cửi gỗ — tinh hoa được phụ nữ Mông truyền qua nhiều thế hệ.",
+    body: [
+      "Đến với vùng cao Pà Cò, du khách có thể trực tiếp trải nghiệm nghề dệt vải lanh và thêu thổ cẩm truyền thống — nét đẹp tinh hoa được phụ nữ Mông gìn giữ và truyền lại qua nhiều thế hệ.",
+      "Dưới sự hướng dẫn tận tình của các nghệ nhân bản địa, bạn sẽ tìm hiểu quy trình kỳ công từ khâu tước sợi lanh, giã mềm, luộc trắng, se sợi trên guồng.",
+      "Rồi ngồi bên khung cửi gỗ tự tay đưa thoi dệt từng thớ vải mộc mạc và học cách thêu các họa tiết hình học, xoáy ốc đặc trưng bằng chỉ màu rực rỡ.",
+    ],
+    prices: [{ label: "Workshop thêu & dệt cơ bản", value: "100.000 – 200.000 VNĐ/người" }],
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
+  },
+  {
+    id: "che-shan-tuyet",
+    category: "van-hoa",
+    title: "Hái chè Shan tuyết cổ thụ & tự tay sao chè",
+    place: "Đồi chè Pà Cò · Mông Space · A Páo Homestay",
+    schedule: "Vụ thu hái: tháng 3 – tháng 9",
+    tone: "tea",
+    image: "",
+    summary:
+      "Hơn 1.400 gốc chè Shan tuyết trăm tuổi trên sườn núi đá — đeo gùi hái búp, sao chè chảo gang bên bếp củi.",
+    body: [
+      "Nằm ở độ cao hơn 1.000 m quanh năm mây phủ, vùng cao Pà Cò sở hữu quần thể hơn 1.400 gốc chè Shan tuyết cổ thụ hàng trăm năm tuổi mọc tự nhiên trên các sườn núi đá và đồi chè xanh mướt.",
+      "Bạn sẽ dạo bước dưới tán rừng chè cổ thụ phủ sương sớm (đẹp nhất vào vụ thu hái từ tháng 3 đến tháng 9 dương lịch), đeo gùi cùng đồng bào người Mông học cách chọn hái những búp chè một tôm hai lá phủ lông tơ trắng mịn.",
+      "Sau đó trực tiếp đứng bên chảo gang nóng để tự tay vò chè, sao chè thủ công bằng củi lửa cho đến khi dậy hương, rồi thưởng thức chén trà Shan tuyết tiền chát hậu ngọt ngay tại bản.",
+    ],
+    prices: [{ label: "Chi phí tham khảo", value: "100.000 – 150.000 VNĐ/người" }],
+    contacts: [MONG_SPACE, A_PAO],
+    mapQuery: "Mông Space Pà Cò",
     coords: { lat: 20.7352, lng: 104.9251 },
   },
   {
-    id: "nha-trinh-tuong",
-    category: "van-hoa",
-    title: "Nhà trình tường mái pơ-mu",
-    place: "Xóm Pà Cò Lớn",
-    schedule: "Tham quan quanh năm",
-    tone: "earth",
-    image: "",
-    summary:
-      "Tường đất nện dày nửa mét, mái gỗ pơ-mu — kiến trúc giúp người Mông ấm về đông, mát về hè.",
-    body: [
-      "Nhà trình tường được dựng bằng cách nện đất trong khuôn gỗ, từng lớp chồng lên nhau. Tường dày giữ nhiệt rất tốt trong những đêm đông dưới 5°C.",
-      "Mái lợp bằng gỗ pơ-mu xẻ mỏng hoặc ngói âm dương. Mỗi nếp nhà đều mở cửa hướng về thung lũng, nơi những nương ngô, vườn mận và ruộng chè nối tiếp nhau theo đường đồng mức.",
-      "Hiện nhiều gia đình đã chuyển sang nhà xây, nên những ngôi nhà trình tường còn lại càng trở nên quý giá.",
-    ],
-    glossary: [
-      { term: "Trình tường", tag: "Kỹ thuật xây", desc: "Nện đất ẩm trong khuôn ván gỗ, mỗi lớp dày khoảng 10 cm, nện đến khi đất chắc như đá." },
-      { term: "Gỗ pơ-mu", tag: "Vật liệu", desc: "Gỗ thơm, chịu ẩm, không mối mọt — thường dùng lợp mái và làm cột nhà." },
-    ],
-    coords: { lat: 20.7398, lng: 104.9152 },
-  },
-  {
-    id: "thang-co",
-    category: "am-thuc",
-    title: "Thắng cố & mèn mén",
-    place: "Chợ phiên & các homestay",
-    schedule: "Ngon nhất sáng Chủ Nhật",
+    id: "cho-dem",
+    category: "le-hoi",
+    title: "Phiên chợ đêm giao lưu văn hóa Mông",
+    place: "Trung tâm xóm Chà Đáy",
+    schedule: "Tối thứ Bảy hằng tuần · 18:00 – 24:00",
     tone: "dusk",
     image: "",
     summary:
-      "Nồi thắng cố nghi ngút bên chợ phiên và đĩa mèn mén vàng ươm — hai món gắn với đời sống người Mông.",
+      "Khèn Mông, múa ô, hát giao duyên và những gian hàng mái cọ bày thắng cố, xôi ngũ sắc, rượu ngô, thổ cẩm.",
     body: [
-      "Thắng cố là món hầm từ thịt và nội tạng ngựa hoặc bò, nêm thảo quả, quế, hồi. Nồi thắng cố to đặt giữa chợ là nơi cả bản ngồi lại bên nhau.",
-      "Mèn mén làm từ ngô xay nhỏ, đồ hai lần trên chõ gỗ, ăn cùng canh cải mèo. Đây là món ăn hằng ngày của người Mông vùng cao.",
-      "Nếu không quen thắng cố, bạn có thể thử gà bản nướng, lẩu cá tầm hoặc thịt lợn bản nướng mắc khén tại các homestay.",
+      "Mỗi tối thứ Bảy hằng tuần (từ 18h00 đến 24h00) và các dịp lễ, sự kiện đặc biệt, vùng cao Pà Cò lại rộn ràng với Phiên chợ đêm giao lưu văn hóa dân tộc Mông — không gian sinh hoạt cộng đồng đặc sắc mang đậm hơi thở núi rừng Tây Bắc.",
+      "Trong ánh đèn ấm áp giữa tiết trời se lạnh, du khách được hòa mình vào bầu không khí lễ hội với những màn trình diễn khèn Mông, sáo Mông, múa ô uyển chuyển và các tiết mục hát giao duyên mộc mạc do chính bà con bản địa biểu diễn.",
+      "Dạo quanh những gian hàng lợp mái cọ, dựng bằng tre nứa bày bán đặc sản địa phương như thắng cố, thịt nướng ướp mắc khén, xôi ngũ sắc, rượu ngô men lá cùng váy áo, túi ví thổ cẩm thủ công tinh xảo.",
     ],
-    glossary: [
-      { term: "Cải mèo", tag: "Rau bản địa", desc: "Cải lá to, hơi đắng, ngọt hậu — mọc tốt nhất vào mùa đông có sương." },
-      { term: "Mắc khén", tag: "Gia vị rừng", desc: "Hạt tiêu rừng thơm cay nồng, dùng tẩm ướp thịt nướng." },
-    ],
-    coords: { lat: 20.7378, lng: 104.9139 },
+    mapQuery: "Xóm Chà Đáy Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
   },
   {
-    id: "ruou-ngo",
-    category: "am-thuc",
-    title: "Rượu ngô men lá & bánh giầy nếp nương",
-    place: "Các xóm Pà Cò",
-    schedule: "Quanh năm · bánh giầy dịp Tết",
+    id: "gau-tao",
+    category: "le-hoi",
+    title: "Lễ hội Gầu Tào",
+    place: "Trung tâm xã Pà Cò (các bãi đất rộng)",
+    schedule: "Khoảng mùng 3 – mùng 10 tháng Giêng âm lịch",
     tone: "earth",
     image: "",
     summary:
-      "Rượu ngô ủ bằng men lá rừng và chiếc bánh giầy nướng than — hương vị của bếp lửa ngày se lạnh.",
+      "Lễ hội lớn nhất của người Mông: dựng cây nêu, thi khèn, ném pao, đánh tu lu, đẩy gậy, bắn nỏ.",
     body: [
-      "Rượu ngô men lá được nấu từ ngô nương, ủ với men làm từ hàng chục loại lá rừng. Rượu trong, thơm, uống êm nhưng say lâu.",
-      "Bánh giầy được giã từ gạo nếp nương trong cối gỗ lớn, thường làm vào dịp Tết Mông. Khi ăn, bánh được nướng trên than hồng đến khi phồng vàng.",
+      "Mỗi dịp đầu xuân năm mới (thường khoảng mùng 3 đến mùng 10 tháng Giêng âm lịch), vùng cao Pà Cò lại tưng bừng mở hội với Lễ hội Gầu Tào — lễ hội truyền thống lớn nhất và mang đậm bản sắc tâm linh của đồng bào người Mông nơi đây.",
+      "Trong tiếng Mông, “Gầu Tào” có nghĩa là “chơi ngoài trời” hay “hội chơi đồi”, là dịp để bà con cúng tạ trời đất, cầu phúc, cầu lộc, cầu mưa thuận gió hòa và mùa màng bội thu.",
+      "Đến với lễ hội, du khách được chiêm ngưỡng nghi thức dựng cây nêu trang trọng đầu bản, hòa mình vào sắc màu rực rỡ của những bộ váy áo thổ cẩm mới và cổ vũ các trò chơi dân gian như thi thổi khèn Mông, ném pao giao duyên, đánh tu lu (đánh cù), đẩy gậy, kéo co hay bắn nỏ.",
     ],
-    glossary: [
-      { term: "Men lá", tag: "Bí quyết gia truyền", desc: "Hỗn hợp lá rừng phơi khô giã nhỏ trộn bột gạo, mỗi nhà có công thức riêng." },
+    mapQuery: "UBND xã Pà Cò",
+    coords: { lat: 20.7375, lng: 104.9144 },
+  },
+  {
+    id: "tet-mong",
+    category: "le-hoi",
+    title: "Tết cổ truyền của người Mông",
+    place: "Xóm Chà Đáy",
+    schedule: "Từ mùng 1 tháng Chạp âm lịch (≈ 8/1/2027), kéo dài cả tháng",
+    tone: "dusk",
+    image: "",
+    summary:
+      "Sớm hơn Tết Nguyên đán một tháng: giấy bạc dán nông cụ, tiếng chày giã bánh dày, hoa đào hoa mận nở sớm.",
+    body: [
+      "Diễn ra sớm hơn Tết Nguyên đán của người Kinh đúng một tháng (bắt đầu từ mùng 1 tháng Chạp âm lịch, tương đương ngày 8/1/2027 và kéo dài suốt cả tháng), Tết cổ truyền của người Mông là thời điểm vùng cao Pà Cò rực rỡ sắc xuân và đậm đà bản sắc nhất trong năm.",
+      "Đến bản làng dịp này, du khách được tận mắt chứng kiến những phong tục độc đáo như cắt giấy bạc dán lên bàn thờ và toàn bộ nông cụ sản xuất để “cho công cụ nghỉ ngơi ăn Tết”, nghe tiếng chày giã bánh dày (“Pé”) vang rộn khắp bản chiều cuối năm.",
+      "Thưởng thức mâm cỗ thịt lợn đen, gà đồi, rượu ngô men lá (cùng tục kiêng ăn rau xanh trong 3 ngày Tết chính để cầu mùa màng không bị cỏ dại), hòa mình vào không khí trẩy hội với sắc hoa đào, hoa mận nở sớm, những phiên chợ cuối năm rực rỡ váy áo thổ cẩm và các trò chơi dân gian như ném pao, đánh tu lu, thổi khèn Mông.",
     ],
-    coords: { lat: 20.7341, lng: 104.9118 },
+    mapQuery: "Xóm Chà Đáy Pà Cò",
+    coords: { lat: 20.7428, lng: 104.9048 },
   },
 ];

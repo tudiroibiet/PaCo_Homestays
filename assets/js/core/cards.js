@@ -1,5 +1,5 @@
 /* =========================================================
-   MẪU THẺ DÙNG CHUNG: thẻ homestay, thẻ di sản
+   MẪU THẺ DÙNG CHUNG: thẻ homestay, thẻ điểm đến
    ========================================================= */
 window.PACO = window.PACO || {};
 
@@ -45,10 +45,15 @@ window.PACO = window.PACO || {};
         <div class="story-meta"><b>${P.pad2(index + 1)}</b> · ${catLabel(h.category)} · ${h.place}</div>
         <h3 class="story-title">${h.title}</h3>
         <p class="story-summary">${h.summary}</p>
-        <span class="link-arrow">Đọc hồ sơ ${P.icon("arrowRight", 16)}</span>
+        <span class="link-arrow">Xem chi tiết ${P.icon("arrowRight", 16)}</span>
       </div>
     </a>`;
   };
 
   P.categoryLabel = catLabel;
+
+  // Google Maps cho một điểm đến: ưu tiên tìm theo tên (mapQuery), không có thì dùng tọa độ
+  const placeQ = (h) => (h.mapQuery ? encodeURIComponent(h.mapQuery) : `${h.coords.lat},${h.coords.lng}`);
+  P.placeEmbed = (h, z = 15) => `https://maps.google.com/maps?q=${placeQ(h)}&z=${z}&hl=vi&output=embed`;
+  P.placeDirections = (h) => `https://www.google.com/maps/dir/?api=1&destination=${placeQ(h)}`;
 })(window.PACO);
