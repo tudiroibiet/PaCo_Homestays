@@ -1,4 +1,4 @@
-/* Trang chi tiết di sản: bài viết + chú giải thực địa */
+/* Trang chi tiết điểm đến: bài viết + thông tin chuyến đi */
 (function (P) {
   const root = P.$("#story-detail");
   const idx = P.heritage.findIndex((h) => h.id === P.param("id"));
@@ -6,7 +6,7 @@
 
   if (!item) {
     root.innerHTML = `<div class="section"><div class="empty">
-      Không tìm thấy hồ sơ này. <a class="link-arrow" href="di-san.html">Quay lại trang Di sản</a></div></div>`;
+      Không tìm thấy hồ sơ này. <a class="link-arrow" href="di-san.html">Quay lại trang Điểm đến</a></div></div>`;
     return;
   }
 
@@ -22,6 +22,8 @@
     );
   }
 
+  const contacts = item.contacts || (item.contact ? [item.contact] : []);
+
   // Homestay gần nhất (tính theo tọa độ)
   const dist = (a, b) => Math.hypot(a.lat - b.lat, a.lng - b.lng);
   const nearby = [...P.homestays].sort((a, b) => dist(a.coords, item.coords) - dist(b.coords, item.coords)).slice(0, 3);
@@ -30,7 +32,7 @@
 
   root.innerHTML = `
     <header class="page-head">
-      <nav class="breadcrumb"><a href="../index.html">Trang chủ</a><span><a href="di-san.html">Di sản</a></span><span>${item.title}</span></nav>
+      <nav class="breadcrumb"><a href="../index.html">Trang chủ</a><span><a href="di-san.html">Điểm đến</a></span><span>${item.title}</span></nav>
       <span class="eyebrow">${P.categoryLabel(item.category)}</span>
       <h1 class="h-page" style="max-width:860px">${item.title}</h1>
       <div class="tags" style="margin-top:16px">
@@ -48,8 +50,21 @@
       </article>
 
       <aside class="aside-card">
-        <h3>Chú giải thực địa</h3>
-        <p>Những khái niệm cốt lõi giúp hiểu sâu hơn văn hóa bản địa Pà Cò.</p>
+        <h3>Thông tin chuyến đi</h3>
+        <p>Giá chỉ để tham khảo, nên hỏi lại nơi tổ chức trước khi đi.</p>
+        <div class="gloss-item">
+          <div class="gloss-head"><b>Địa điểm</b></div><p>${item.place}</p>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-head"><b>Thời gian</b></div><p>${item.schedule}</p>
+        </div>
+        ${(item.prices || [])
+          .map(
+            (g) => `<div class="gloss-item">
+              <div class="gloss-head"><b>${g.label}</b></div>
+              <p class="price-line">${g.value}</p></div>`
+          )
+          .join("")}
         ${(item.glossary || [])
           .map(
             (g) => `<div class="gloss-item">
@@ -57,22 +72,22 @@
               <p>${g.desc}</p></div>`
           )
           .join("")}
-        ${
-          item.contact
-            ? `<div class="contact-box"><small>Liên hệ tại điểm</small><b>${item.contact.name}</b>${P.zalo.phoneLink(item.contact.phone)}</div>`
-            : ""
-        }
+        ${contacts
+          .map((c) => `<div class="contact-box"><small>Liên hệ đặt trải nghiệm</small><b>${c.name}</b>${P.zalo.phoneLink(c.phone)}</div>`)
+          .join("")}
+        <a class="btn btn-ghost btn-sm" style="margin-top:14px;width:100%;justify-content:center" href="${P.placeDirections(item)}" target="_blank" rel="noopener">${P.icon("navigation", 16)} Chỉ đường Google Maps</a>
+      </aside>
       </aside>
     </div>
 
     <section>
-      <div class="section-head"><div><span class="eyebrow">Ở gần đây</span><h2 class="h-section">Homestay gần ${item.place}</h2></div>
+      <div class="section-head"><div><span class="eyebrow">Ở gần đây</span><h2 class="h-section">Homestay ở gần</h2></div>
         <a class="link-arrow" href="luu-tru.html">Tất cả homestay ${P.icon("arrowRight", 18)}</a></div>
       <div class="grid-3">${nearby.map(P.stayCard).join("")}</div>
     </section>
 
     <section class="section" style="padding-bottom:0">
-      <div class="section-head"><div><span class="eyebrow">Đọc tiếp</span><h2 class="h-section">Hồ sơ khác</h2></div></div>
+      <div class="section-head"><div><span class="eyebrow">Đọc tiếp</span><h2 class="h-section">Điểm đến khác</h2></div></div>
       <div class="grid-3">${related.map((h) => P.storyCard(h, P.heritage.indexOf(h))).join("")}</div>
     </section>
   `;

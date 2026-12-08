@@ -16,7 +16,8 @@
       name: h.title,
       sub: h.place,
       coords: h.coords,
-      phone: h.contact?.phone,
+      mapQuery: h.mapQuery,
+      phone: (h.contacts || [h.contact])[0]?.phone,
       href: `di-san-chi-tiet.html?id=${h.id}`,
     })),
   ];
@@ -29,7 +30,7 @@
   function show(id) {
     const p = places.find((x) => x.id === id);
     state.active = p ? p.id : null;
-    frame.src = p ? embed(p.coords) : embed(P.site.center, 13);
+    frame.src = p ? P.placeEmbed(p) : embed(P.site.center, 13);
     P.$$(".place-item").forEach((el) => el.classList.toggle("is-active", el.dataset.id === state.active));
   }
 
@@ -44,7 +45,7 @@
           <b>${p.name}</b><small>${p.sub}</small>
           <div class="place-links">
             <a href="${p.href}">Chi tiết</a>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${p.coords.lat},${p.coords.lng}" target="_blank" rel="noopener">${P.icon("navigation", 14)} Chỉ đường</a>
+            <a href="${P.placeDirections(p)}" target="_blank" rel="noopener">${P.icon("navigation", 14)} Chỉ đường</a>
           </div>
           ${p.phone ? `<div style="margin-top:8px">${P.zalo.phoneLink(p.phone)}</div>` : ""}
         </div>
