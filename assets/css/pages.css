@@ -265,6 +265,19 @@
   grid-row: span 2;
 }
 
+.gallery-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gallery-more .media {
+  height: 150px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 .detail-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;

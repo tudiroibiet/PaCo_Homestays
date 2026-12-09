@@ -5,7 +5,7 @@
       id: s.id,
       type: "stay",
       name: s.name,
-      sub: `Xóm ${s.hamlet} · từ ${P.money(P.minPrice(s))}/${P.minUnit(s)}`,
+      sub: `Xóm ${s.hamlet} · ${P.minPrice(s) > 0 ? `từ ${P.money(P.minPrice(s))}/${P.minUnit(s)}` : "giá theo ngày"}`,
       coords: s.coords,
       phone: s.phone,
       href: `homestay.html?id=${s.id}`,
