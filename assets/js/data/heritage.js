@@ -79,7 +79,7 @@ PACO.heritage = [
     summary:
       "Dòng thác trắng xóa giữa đại ngàn xanh thẳm — vẻ đẹp hoang sơ, thơ mộng và mát lành quanh năm.",
     body: [
-      "Ẩn mình giữa đại ngàn xanh thẳm thuộc vùng giáp ranh Pà Cò – Mai Châu và Vân Hồ, Thác Tạt Nàng hiện lên đầy hùng vĩ với dòng nước từ trên cao đổ xuống, tạo thành một màn bọt trắng xóa tung bay giữa không gian núi rừng tĩnh lặng.",
+      "Ẩn mình giữa đại ngàn xanh thẳm thuộc vùng giáp ranh Pà Cò và Vân Hồ, Thác Tạt Nàng hiện lên đầy hùng vĩ với dòng nước từ trên cao đổ xuống, tạo thành một màn bọt trắng xóa tung bay giữa không gian núi rừng tĩnh lặng.",
       "Âm thanh thác đổ ào ào hòa quyện cùng tiếng chim rừng ríu rít tạo nên một bản giao hưởng tự nhiên sống động, đánh thức mọi giác quan của du khách ngay từ những bước chân đầu tiên.",
       "Không chỉ gây ấn tượng bởi vẻ đẹp nguyên bản, không gian quanh chân thác còn trong lành, mát mẻ quanh năm — điểm dừng chân lý tưởng để thả hồn thư giãn và lưu lại những khung hình check-in đầy chất thơ.",
     ],
