@@ -26,15 +26,23 @@
           <span class="eyebrow">Xóm ${stay.hamlet} · ${stay.type}</span>
           <h1 class="h-page">${stay.name}</h1>
         </div>
-        ${stay.rating ? `<span class="tag tag-gold" style="font-size:14px;padding:6px 12px">${P.icon("star", 16)} ${stay.rating} / 5</span>` : ""}
+        ${stay.rating ? `<span class="tag tag-gold" style="font-size:14px;padding:6px 12px">${P.icon("star", 16)} ${stay.rating} / 5${stay.reviews ? ` (${stay.reviews} đánh giá)` : ""}</span>` : ""}
       </div>
     </header>
 
     <div class="gallery">
       ${P.media({ image: stay.image, alt: stay.name, tone: stay.tone })}
-      ${P.media({ image: "", tone: "mist", label: "Không gian chung" })}
-      ${P.media({ image: "", tone: stay.tone === "tea" ? "earth" : "tea", label: "Cảnh quan" })}
+      ${P.media({ image: stay.gallery?.[0] || "", alt: `${stay.name} — Không gian chung`, tone: "mist", label: "Không gian chung" })}
+      ${P.media({ image: stay.gallery?.[1] || "", alt: `${stay.name} — Cảnh quan`, tone: stay.tone === "tea" ? "earth" : "tea", label: "Cảnh quan" })}
     </div>
+    ${
+      stay.gallery && stay.gallery.length > 2
+        ? `<div class="gallery-more">${stay.gallery
+            .slice(2)
+            .map((img, i) => P.media({ image: img, alt: `${stay.name} — Ảnh ${i + 4}` }))
+            .join("")}</div>`
+        : ""
+    }
 
     <div class="detail-layout">
       <div>
@@ -53,13 +61,13 @@
           <h2>Phòng & giá</h2>
           <div class="room-list">
             ${stay.rooms
-              .map(
-                (r) => `<div class="room-row">
+      .map(
+        (r) => `<div class="room-row">
                   <div><b>${r.name}</b><small>${r.unit === "người" ? `Sức chứa tối đa ${r.capacity} khách` : `Tối đa ${r.capacity} khách / phòng`}</small></div>
-                  <strong>${P.money(r.price)} <small style="display:inline;color:var(--muted);font-weight:400">/ ${r.unit} / đêm</small></strong>
+                  <strong>${r.price > 0 ? `${P.money(r.price)} <small style="display:inline;color:var(--muted);font-weight:400">/ ${r.unit} / đêm</small>` : `<small style="display:inline;color:var(--muted);font-weight:500">Liên hệ (theo ngày)</small>`}</strong>
                 </div>`
-              )
-              .join("")}
+      )
+      .join("")}
           </div>
           <p class="muted small" style="margin-top:12px">Giá tham khảo, có thể thay đổi vào cuối tuần và dịp lễ Tết. Vui lòng nhắn Zalo để xác nhận.</p>
         </section>
@@ -74,12 +82,12 @@
       </div>
 
       <aside class="booking-card" aria-label="Đặt phòng">
-        <div class="booking-price">Từ <strong>${P.money(P.minPrice(stay))}</strong> / ${P.minUnit(stay)} / đêm</div>
+        <div class="booking-price">${P.minPrice(stay) > 0 ? `Từ <strong>${P.money(P.minPrice(stay))}</strong> / ${P.minUnit(stay)} / đêm` : `Giá: <strong>Liên hệ (theo ngày)</strong>`}</div>
         <form class="form" id="booking-form" novalidate>
           <div class="field">
             <label for="room">Loại phòng</label>
             <select class="input" id="room">
-              ${stay.rooms.map((r, i) => `<option value="${i}">${r.name} — ${P.money(r.price)}/${r.unit}</option>`).join("")}
+              ${stay.rooms.map((r, i) => `<option value="${i}">${r.name} — ${r.price > 0 ? `${P.money(r.price)}/${r.unit}` : "Giá theo ngày"}</option>`).join("")}
             </select>
           </div>
           <div class="field-row">
@@ -145,8 +153,10 @@
 
     P.$("#booking-total").innerHTML = error
       ? `<div class="muted">Chọn ngày hợp lệ để xem tạm tính.</div>`
-      : `<div><span>${P.money(room.price)} × ${qty} ${room.unit} × ${nights} đêm</span><span>${P.money(total)}</span></div>
-         <div class="total"><span>Tạm tính</span><span>${P.money(total)}</span></div>`;
+      : room.price > 0
+        ? `<div><span>${P.money(room.price)} × ${qty} ${room.unit} × ${nights} đêm</span><span>${P.money(total)}</span></div>
+           <div class="total"><span>Tạm tính</span><span>${P.money(total)}</span></div>`
+        : `<div><span>${qty} ${room.unit} × ${nights} đêm (giá theo ngày)</span><span>Liên hệ Zalo</span></div>`;
 
     return { room, guests, nights, qty, total, error };
   }
@@ -173,7 +183,7 @@
       `- Nhận phòng: ${P.formatDate($in.value)}\n` +
       `- Trả phòng: ${P.formatDate($out.value)} (${r.nights} đêm)\n` +
       `- Số khách: ${r.guests}\n` +
-      `- Tạm tính trên web: ${P.money(r.total)}\n` +
+      `- Tạm tính trên web: ${r.room.price > 0 ? P.money(r.total) : "Liên hệ báo giá (thay đổi theo ngày)"}\n` +
       `Anh/chị kiểm tra giúp em còn phòng không ạ?`;
     P.zalo.send(stay.phone, msg);
   });

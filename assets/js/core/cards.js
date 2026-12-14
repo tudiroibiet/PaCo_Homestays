@@ -24,7 +24,7 @@ window.PACO = window.PACO || {};
         <h3 class="stay-title"><a href="${href}">${s.name}</a></h3>
         <p class="stay-summary">${s.summary}</p>
         <div class="tags">${s.highlights.map((h) => `<span class="tag">${h}</span>`).join("")}</div>
-        <div class="stay-price">Từ <strong>${P.money(P.minPrice(s))}</strong> / ${P.minUnit(s)} / đêm</div>
+        <div class="stay-price">${P.minPrice(s) > 0 ? `Từ <strong>${P.money(P.minPrice(s))}</strong> / ${P.minUnit(s)} / đêm` : `Giá: <strong>Liên hệ (theo ngày)</strong>`}</div>
         <div class="stay-contact">
           <div>
             <span class="host">${s.host}</span>
