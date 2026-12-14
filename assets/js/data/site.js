@@ -7,7 +7,7 @@ window.PACO = window.PACO || {};
 PACO.site = {
   name: "Pà Cò",
   slogan: "Miền mây trắng",
-  address: "Xã Pà Cò, huyện Mai Châu, tỉnh Hòa Bình",
+  address: "Xã Pà Cò, tỉnh Phú Thọ",
 
   // Số hotline chung — dùng cho nút Zalo nổi và các nút "Hỏi đường"
   hotline: {

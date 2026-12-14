@@ -11,8 +11,14 @@
   function render() {
     let list = P.homestays.filter((s) => state.hamlet === "all" || s.hamlet === state.hamlet);
 
-    if (state.sort === "price-asc") list = [...list].sort((a, b) => P.minPrice(a) - P.minPrice(b));
-    if (state.sort === "price-desc") list = [...list].sort((a, b) => P.minPrice(b) - P.minPrice(a));
+    // Homestay "giá theo ngày" (giá 0) luôn xếp cuối khi sắp theo giá
+    const byPrice = (dir) => (a, b) => {
+      const pa = P.minPrice(a), pb = P.minPrice(b);
+      if (!pa || !pb) return (pa ? 0 : 1) - (pb ? 0 : 1);
+      return dir * (pa - pb);
+    };
+    if (state.sort === "price-asc") list = [...list].sort(byPrice(1));
+    if (state.sort === "price-desc") list = [...list].sort(byPrice(-1));
     if (state.sort === "rating") list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
 
     P.$("#result-count").textContent = `${list.length} homestay`;

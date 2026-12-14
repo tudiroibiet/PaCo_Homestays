@@ -80,7 +80,7 @@
       ${picks
         .map(
           (s) => `<div class="suggest-row">
-            <div><a class="name" href="homestay.html?id=${s.id}">${s.name}</a><small>Xóm ${s.hamlet} · từ ${P.money(P.minPrice(s))}/${P.minUnit(s)}</small></div>
+            <div><a class="name" href="homestay.html?id=${s.id}">${s.name}</a><small>Xóm ${s.hamlet} · ${P.minPrice(s) > 0 ? `từ ${P.money(P.minPrice(s))}/${P.minUnit(s)}` : "giá theo ngày"}</small></div>
             ${P.zalo.phoneLink(s.phone)}
           </div>`
         )
