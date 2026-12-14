@@ -32,7 +32,14 @@ PACO.heritage = [
     place: "Cổng Trời Hang Kia · Đỉnh Sảm Thà · Pà Khôm – Thung Mài",
     schedule: "Đẹp nhất tháng 10 – tháng 4 · lúc bình minh",
     tone: "mist",
-    image: "",
+    image: "assets/images/heritage/bien-may/1.jpg",
+    gallery: [
+      "assets/images/heritage/bien-may/1.jpg",
+      "assets/images/heritage/bien-may/2.jpg",
+      "assets/images/heritage/bien-may/3.jpg",
+      "assets/images/heritage/bien-may/4.jpg",
+      "assets/images/heritage/bien-may/5.jpg",
+    ],
     summary:
       "Dựng lều trên sườn núi hơn 1.200 m, đốt lửa trại dưới trời sao và thức dậy giữa biển mây trắng bồng bềnh.",
     body: [
@@ -56,7 +63,12 @@ PACO.heritage = [
     place: "Hang Kia – Pà Cò",
     schedule: "Quanh năm · mây đẹp tháng 10 – tháng 4",
     tone: "tea",
-    image: "",
+    image: "assets/images/heritage/bao-ton-hang-kia/1.jpg",
+    gallery: [
+      "assets/images/heritage/bao-ton-hang-kia/1.jpg",
+      "assets/images/heritage/bao-ton-hang-kia/2.jpg",
+      "assets/images/heritage/bao-ton-hang-kia/3.jpg",
+    ],
     summary:
       "“Viên ngọc xanh” giữa núi rừng Tây Bắc: rừng nguyên sinh trên núi đá vôi, lan rừng quý hiếm và những cung trekking xanh mướt.",
     body: [
@@ -75,7 +87,12 @@ PACO.heritage = [
     place: "Km 17.5 QL6 cũ, giáp ranh Pà Cò và xã Chiềng Yên (Vân Hồ, Sơn La)",
     schedule: "Quanh năm",
     tone: "snow",
-    image: "",
+    image: "assets/images/heritage/thac-tat-nang/1.jpg",
+    gallery: [
+      "assets/images/heritage/thac-tat-nang/1.jpg",
+      "assets/images/heritage/thac-tat-nang/2.jpg",
+      "assets/images/heritage/thac-tat-nang/3.jpg",
+    ],
     summary:
       "Dòng thác trắng xóa giữa đại ngàn xanh thẳm — vẻ đẹp hoang sơ, thơ mộng và mát lành quanh năm.",
     body: [
@@ -93,7 +110,14 @@ PACO.heritage = [
     place: "Thung lũng Tà Xông A, Tà Xồ, Thung A Láng",
     schedule: "Hoa: tháng 1 – 2 · Quả chín: tháng 5 – 6",
     tone: "snow",
-    image: "",
+    image: "assets/images/heritage/vuon-man/1.jpg",
+    gallery: [
+      "assets/images/heritage/vuon-man/1.jpg",
+      "assets/images/heritage/vuon-man/2.jpg",
+      "assets/images/heritage/vuon-man/3.jpg",
+      "assets/images/heritage/vuon-man/4.jpg",
+      "assets/images/heritage/vuon-man/5.jpg",
+    ],
     summary:
       "Vườn mận cổ thụ gốc rêu phong, sắc hoa đào và nương chè quanh nếp nhà sàn gỗ — góc Pà Cò tĩnh lặng, ít người biết.",
     body: [
@@ -118,7 +142,12 @@ PACO.heritage = [
     place: "Suối khoáng Bò Ấm",
     schedule: "Quanh năm",
     tone: "earth",
-    image: "",
+    image: "assets/images/heritage/suoi-nuoc-nong/1.jpg",
+    gallery: [
+      "assets/images/heritage/suoi-nuoc-nong/1.jpg",
+      "assets/images/heritage/suoi-nuoc-nong/2.jpg",
+      "assets/images/heritage/suoi-nuoc-nong/3.jpg",
+    ],
     summary:
       "Suối khoáng tự nhiên 35–40°C chảy thẳng từ trong núi — ngâm mình giữa trời xanh, xua tan mệt mỏi sau hành trình.",
     body: [
@@ -137,7 +166,13 @@ PACO.heritage = [
     place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm",
     tone: "indigo",
-    image: "",
+    image: "assets/images/heritage/ve-sap-ong/1.jpg",
+    gallery: [
+      "assets/images/heritage/ve-sap-ong/1.jpg",
+      "assets/images/heritage/ve-sap-ong/2.jpg",
+      "assets/images/heritage/ve-sap-ong/3.jpg",
+      "assets/images/heritage/ve-sap-ong/4.jpg",
+    ],
     summary:
       "Ngồi bên bếp than hồng, tự tay chấm từng nét sáp ong nóng chảy lên vải lanh cùng nghệ nhân người Mông.",
     body: [
@@ -160,7 +195,13 @@ PACO.heritage = [
     place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm",
     tone: "indigo",
-    image: "",
+    image: "assets/images/heritage/nhuom-cham/1.jpg",
+    gallery: [
+      "assets/images/heritage/nhuom-cham/1.jpg",
+      "assets/images/heritage/nhuom-cham/2.jpg",
+      "assets/images/heritage/nhuom-cham/3.jpg",
+      "assets/images/heritage/nhuom-cham/4.jpg",
+    ],
     summary:
       "Khám phá bí quyết tạo sắc xanh thẫm bền bỉ trên váy lanh Mông — từ ủ lá chàm đến nhúng, phơi và luộc sáp.",
     body: [
@@ -183,7 +224,13 @@ PACO.heritage = [
     place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm",
     tone: "earth",
-    image: "",
+    image: "assets/images/heritage/giay-giang/1.jpg",
+    gallery: [
+      "assets/images/heritage/giay-giang/1.jpg",
+      "assets/images/heritage/giay-giang/2.jpg",
+      "assets/images/heritage/giay-giang/3.jpg",
+      "assets/images/heritage/giay-giang/4.jpg",
+    ],
     summary:
       "Tự tay seo tờ giấy giang — loại “giấy thiêng” gắn với đời sống tín ngưỡng lâu đời của đồng bào Mông.",
     body: [
@@ -203,7 +250,12 @@ PACO.heritage = [
     place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm · rộn ràng nhất dịp Tết Mông",
     tone: "dusk",
-    image: "",
+    image: "assets/images/heritage/gia-banh-day/1.jpg",
+    gallery: [
+      "assets/images/heritage/gia-banh-day/1.jpg",
+      "assets/images/heritage/gia-banh-day/2.jpg",
+      "assets/images/heritage/gia-banh-day/3.jpg",
+    ],
     summary:
       "Cầm chày gỗ giã xôi nếp nương, nặn bánh tròn đầy và thưởng thức ngay khi còn nóng với mật ong rừng.",
     body: [
@@ -226,7 +278,13 @@ PACO.heritage = [
     place: "Chợ Pà Cò · A Páo Homestay · Homestay Y Sao",
     schedule: "Chợ: sáng Chủ nhật hằng tuần · Homestay: quanh năm",
     tone: "dusk",
-    image: "",
+    image: "assets/images/heritage/am-thuc-vung-cao/1.jpg",
+    gallery: [
+      "assets/images/heritage/am-thuc-vung-cao/1.jpg",
+      "assets/images/heritage/am-thuc-vung-cao/2.jpg",
+      "assets/images/heritage/am-thuc-vung-cao/3.jpg",
+      "assets/images/heritage/am-thuc-vung-cao/4.jpg",
+    ],
     summary:
       "Quây quần bên bếp lửa với rượu ngô men lá, gà xương đen, lợn bản nướng, cải mèo và bát thắng cố nóng hổi.",
     body: [
@@ -247,7 +305,12 @@ PACO.heritage = [
     place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm · hợp nhất buổi tối",
     tone: "tea",
-    image: "",
+    image: "assets/images/heritage/ngam-chan-la-thuoc/1.jpg",
+    gallery: [
+      "assets/images/heritage/ngam-chan-la-thuoc/1.jpg",
+      "assets/images/heritage/ngam-chan-la-thuoc/2.jpg",
+      "assets/images/heritage/ngam-chan-la-thuoc/3.jpg",
+    ],
     summary:
       "Nước lá rừng nấu từ hàng chục loại thảo mộc — làm ấm cơ thể, phục hồi sức khỏe sau ngày dài leo núi.",
     body: [
@@ -269,7 +332,12 @@ PACO.heritage = [
     place: "Chiềng Đi · Đỉnh Pa Phách",
     schedule: "Tháng 10 – tháng 12",
     tone: "earth",
-    image: "",
+    image: "assets/images/heritage/hoa-da-quy/1.jpg",
+    gallery: [
+      "assets/images/heritage/hoa-da-quy/1.jpg",
+      "assets/images/heritage/hoa-da-quy/2.jpg",
+      "assets/images/heritage/hoa-da-quy/3.jpg",
+    ],
     summary:
       "Dải dã quỳ vàng rực dọc đường đèo, hòa cùng sắc xanh bạt ngàn của đồi chè Shan tuyết cổ thụ.",
     body: [
@@ -287,7 +355,11 @@ PACO.heritage = [
     place: "Mông Space · A Páo Homestay",
     schedule: "Quanh năm",
     tone: "indigo",
-    image: "",
+    image: "assets/images/heritage/det-vai-theu/1.jpg",
+    gallery: [
+      "assets/images/heritage/det-vai-theu/1.jpg",
+      "assets/images/heritage/det-vai-theu/2.jpg",
+    ],
     summary:
       "Từ tước sợi lanh, se sợi đến ngồi bên khung cửi gỗ — tinh hoa được phụ nữ Mông truyền qua nhiều thế hệ.",
     body: [
@@ -307,7 +379,12 @@ PACO.heritage = [
     place: "Đồi chè Pà Cò · Mông Space · A Páo Homestay",
     schedule: "Vụ thu hái: tháng 3 – tháng 9",
     tone: "tea",
-    image: "",
+    image: "assets/images/heritage/che-shan-tuyet/1.jpg",
+    gallery: [
+      "assets/images/heritage/che-shan-tuyet/1.jpg",
+      "assets/images/heritage/che-shan-tuyet/2.jpg",
+      "assets/images/heritage/che-shan-tuyet/3.jpg",
+    ],
     summary:
       "Hơn 1.400 gốc chè Shan tuyết trăm tuổi trên sườn núi đá — đeo gùi hái búp, sao chè chảo gang bên bếp củi.",
     body: [
@@ -327,7 +404,12 @@ PACO.heritage = [
     place: "Trung tâm xóm Chà Đáy",
     schedule: "Tối thứ Bảy hằng tuần · 18:00 – 24:00",
     tone: "dusk",
-    image: "",
+    image: "assets/images/heritage/cho-dem/1.jpg",
+    gallery: [
+      "assets/images/heritage/cho-dem/1.jpg",
+      "assets/images/heritage/cho-dem/2.jpg",
+      "assets/images/heritage/cho-dem/3.jpg",
+    ],
     summary:
       "Khèn Mông, múa ô, hát giao duyên và những gian hàng mái cọ bày thắng cố, xôi ngũ sắc, rượu ngô, thổ cẩm.",
     body: [
@@ -345,7 +427,11 @@ PACO.heritage = [
     place: "Trung tâm xã Pà Cò (các bãi đất rộng)",
     schedule: "Khoảng mùng 3 – mùng 10 tháng Giêng âm lịch",
     tone: "earth",
-    image: "",
+    image: "assets/images/heritage/gau-tao/1.jpg",
+    gallery: [
+      "assets/images/heritage/gau-tao/1.jpg",
+      "assets/images/heritage/gau-tao/2.jpg",
+    ],
     summary:
       "Lễ hội lớn nhất của người Mông: dựng cây nêu, thi khèn, ném pao, đánh tu lu, đẩy gậy, bắn nỏ.",
     body: [
@@ -363,7 +449,12 @@ PACO.heritage = [
     place: "Xóm Chà Đáy",
     schedule: "Từ mùng 1 tháng Chạp âm lịch (≈ 8/1/2027), kéo dài cả tháng",
     tone: "dusk",
-    image: "",
+    image: "assets/images/heritage/tet-mong/1.jpg",
+    gallery: [
+      "assets/images/heritage/tet-mong/1.jpg",
+      "assets/images/heritage/tet-mong/2.jpg",
+      "assets/images/heritage/tet-mong/3.jpg",
+    ],
     summary:
       "Sớm hơn Tết Nguyên đán một tháng: giấy bạc dán nông cụ, tiếng chày giã bánh dày, hoa đào hoa mận nở sớm.",
     body: [

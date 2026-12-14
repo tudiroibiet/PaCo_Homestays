@@ -42,6 +42,16 @@
     </header>
 
     ${P.media({ image: item.image, alt: item.title, tone: item.tone, cls: "market-banner" })}
+    ${
+      (item.gallery || []).length > 1
+        ? `<div class="thumb-strip" aria-label="Ảnh ${P.esc(item.title)}">${item.gallery
+            .map(
+              (src, i) => `<button type="button" class="thumb ${i === 0 ? "is-active" : ""}" data-src="${P.url(src)}" aria-label="Xem ảnh ${i + 1}">
+                <img src="${P.url(src)}" alt="" loading="lazy"></button>`
+            )
+            .join("")}</div>`
+        : ""
+    }
 
     <div class="article-layout section">
       <article class="prose">
@@ -91,4 +101,16 @@
       <div class="grid-3">${related.map((h) => P.storyCard(h, P.heritage.indexOf(h))).join("")}</div>
     </section>
   `;
+
+  // Bấm ảnh nhỏ để đổi ảnh lớn
+  const strip = P.$(".thumb-strip", root);
+  const banner = P.$(".market-banner img", root);
+  if (strip && banner) {
+    strip.addEventListener("click", (e) => {
+      const b = e.target.closest(".thumb");
+      if (!b) return;
+      banner.src = b.dataset.src;
+      P.$$(".thumb", strip).forEach((x) => x.classList.toggle("is-active", x === b));
+    });
+  }
 })(window.PACO);
