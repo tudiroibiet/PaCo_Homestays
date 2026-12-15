@@ -9,7 +9,7 @@
       <article class="season-card">
         <div style="position:relative">
           <span class="season-name">${s.name}</span>
-          ${P.media({ tone: s.tone, label: `Tháng ${s.months[0]} – ${s.months[s.months.length - 1]}` })}
+          ${P.media({ image: s.image, alt: `${s.name} ở Pà Cò`, tone: s.tone, label: `Tháng ${s.months[0]} – ${s.months[s.months.length - 1]}` })}
         </div>
         <div class="season-body">
           <div class="season-meta">

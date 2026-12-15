@@ -555,6 +555,15 @@
   aspect-ratio: 4 / 3;
 }
 
+/* Lớp tối nhẹ phía trên ảnh thật để đọc rõ tên mùa */
+.season-card .media:not(.media-ph)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(22, 38, 30, 0.65), transparent);
+}
+
 .season-card .season-name {
   position: absolute;
   left: 16px;
@@ -700,6 +709,12 @@
   aspect-ratio: 21 / 8;
   border-radius: var(--radius-xl);
   margin-top: 32px;
+}
+
+.market-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  margin: 24px 0;
 }
 
 .thumb-strip {

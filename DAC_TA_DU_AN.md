@@ -160,7 +160,7 @@ Toàn bộ nội dung động nằm trong `assets/js/data/`, dạng mảng hoặ
 
 ### 5.4. `seasons.js` và `itinerary.js`
 
-- `seasons.js`: 4 mùa (`id`, `name`, `months`, `temp`, `title`, `desc`, `highlights`, `tip`, `tone`) và `monthCalendar` (12 tháng, mỗi tháng một mảng `tags`).
+- `seasons.js`: 4 mùa (`id`, `name`, `months`, `temp`, `title`, `desc`, `highlights`, `tip`, `tone`, `image`) và `monthCalendar` (12 tháng, mỗi tháng một mảng `tags`).
 - `itinerary.js`: `durations` (khung ngày và giờ), `focuses` (hoạt động theo trọng tâm), `market` (hoạt động khi có hoặc không có chợ phiên).
 
 ### 5.5. Ảnh
@@ -168,6 +168,8 @@ Toàn bộ nội dung động nằm trong `assets/js/data/`, dạng mảng hoặ
 ```
 assets/images/
 ├── logo.jpg
+├── seasons/xuan.jpg, ha.jpg, thu.jpg, dong.jpg
+├── market/cho-phien-1.jpg, cho-phien-2.jpg
 ├── homestays/<thư mục từng nhà>/...
 └── heritage/<id điểm đến>/1.jpg, 2.jpg, ...   (1.jpg là ảnh bìa)
 ```
