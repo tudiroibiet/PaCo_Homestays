@@ -13,7 +13,7 @@
     .join("");
 
   // ----- Ghép lịch trình từ dữ liệu -----
-  function buildPlan() {
+  function buildPlan(data = P.itinerary) {
     const tpl = data.durations[state.duration];
     const focus = data.focuses[state.focus];
 
@@ -27,10 +27,14 @@
     }));
   }
 
-  function planToText(plan) {
-    const head = `LỊCH TRÌNH PÀ CÒ — ${data.durations[state.duration].label.toUpperCase()}\nTrọng tâm: ${data.focuses[state.focus].label}`;
-    const days = plan
-      .map((d, i) => `\nNgày ${P.pad2(i + 1)}: ${d.title}\n` + d.items.map((it) => `  ${it.time}  ${it.title}`).join("\n"))
+  function planToText(lang = P.lang) {
+    const en = lang === "en";
+    const src = en ? P.itinerary : P.vi.itinerary;
+    const head =
+      `${en ? "PÀ CÒ ITINERARY" : "LỊCH TRÌNH PÀ CÒ"} — ${src.durations[state.duration].label.toUpperCase()}\n` +
+      `${en ? "Focus" : "Trọng tâm"}: ${src.focuses[state.focus].label}`;
+    const days = buildPlan(src)
+      .map((d, i) => `\n${en ? "Day" : "Ngày"} ${P.pad2(i + 1)}: ${d.title}\n` + d.items.map((it) => `  ${it.time}  ${it.title}`).join("\n"))
       .join("\n");
     return head + "\n" + days;
   }
@@ -39,14 +43,14 @@
     P.$$("#duration button").forEach((b) => b.classList.toggle("is-active", b.dataset.duration === state.duration));
     P.$$("#focus .chip").forEach((b) => b.classList.toggle("is-active", b.dataset.focus === state.focus));
 
-    P.$("#plan-sub").textContent = `${data.durations[state.duration].label.toUpperCase()} · TỪ HÀ NỘI (${data.fromHanoi})`;
+    P.$("#plan-sub").textContent = `${data.durations[state.duration].label.toUpperCase()} · ${P.t("TỪ HÀ NỘI ({x})", { x: data.fromHanoi })}`;
 
     const plan = buildPlan();
     P.$("#plan-days").innerHTML = plan
       .map(
         (d, i) => `
         <div class="plan-day">
-          <div class="plan-day-head"><span class="mono">Ngày ${P.pad2(i + 1)}</span><b>${d.title}</b></div>
+          <div class="plan-day-head"><span class="mono">${P.t("Ngày {n}", { n: P.pad2(i + 1) })}</span><b>${d.title}</b></div>
           ${d.items
             .map(
               (it) => `
@@ -76,11 +80,11 @@
     // Gợi ý homestay hợp với trọng tâm
     const picks = P.homestays.filter((s) => s.suits.includes(state.focus)).slice(0, 3);
     P.$("#plan-suggest").innerHTML = `
-      <h3>Homestay phù hợp với “${data.focuses[state.focus].label}”</h3>
+      <h3>${P.t("Homestay phù hợp với “{x}”", { x: data.focuses[state.focus].label })}</h3>
       ${picks
         .map(
           (s) => `<div class="suggest-row">
-            <div><a class="name" href="homestay.html?id=${s.id}">${s.name}</a><small>Xóm ${s.hamlet} · ${P.minPrice(s) > 0 ? `từ ${P.money(P.minPrice(s))}/${P.minUnit(s)}` : "giá theo ngày"}</small></div>
+            <div><a class="name" href="homestay.html?id=${s.id}">${s.name}</a><small>${P.t("Xóm {x}", { x: s.hamlet })} · ${P.fromPrice(s)}</small></div>
             ${P.zalo.phoneLink(s.phone)}
           </div>`
         )
@@ -102,11 +106,13 @@
   });
 
   P.$("#copy-plan").addEventListener("click", () => {
-    P.copy(planToText(buildPlan())).then((ok) => P.toast(ok ? "Đã sao chép lịch trình" : "Trình duyệt không cho phép sao chép"));
+    P.copy(planToText()).then((ok) => P.toast(ok ? "Đã sao chép lịch trình" : "Trình duyệt không cho phép sao chép"));
   });
 
   P.$("#send-plan").addEventListener("click", () => {
-    const msg = `Chào Pà Cò, mình dự định đi theo lịch trình này, nhờ tư vấn homestay còn phòng giúp mình nhé:\n\n${planToText(buildPlan())}`;
+    let msg = `Chào Pà Cò, mình dự định đi theo lịch trình này, nhờ tư vấn homestay còn phòng giúp mình nhé:\n\n${planToText("vi")}`;
+    if (P.lang === "en")
+      msg = `Hello Pà Cò, I am planning to follow this itinerary. Could you suggest homestays with rooms available?\n\n${planToText("en")}\n\n--- Tiếng Việt ---\n${msg}`;
     P.zalo.send(P.site.hotline.phone, msg);
   });
 
@@ -116,7 +122,7 @@
     const name = P.$("#g-name").value.trim();
     const people = P.$("#g-people").value;
     const date = P.$("#g-date").value;
-    const period = P.$("#g-period").value;
+    const period = P.$("#g-period").selectedOptions[0];
 
     if (name.length < 2) {
       P.$("#g-error").textContent = "Vui lòng nhập họ và tên.";
@@ -125,12 +131,21 @@
     }
     P.$("#g-error").textContent = "";
 
-    const msg =
+    const plan = (d) => `${d.durations[state.duration].label}, ${d.focuses[state.focus].label}`;
+    let msg =
       `Chào Pà Cò, mình là ${name}. Mình muốn nhận cẩm nang điểm bản & danh sách homestay.\n` +
       `- Số người: ${people}\n` +
-      (date ? `- Ngày đi dự kiến: ${P.formatDate(date)}\n` : "") +
-      `- Thời gian: ${period}\n` +
-      `- Lịch trình quan tâm: ${data.durations[state.duration].label}, ${data.focuses[state.focus].label}`;
+      (date ? `- Ngày đi dự kiến: ${P.formatDate(date, "vi")}\n` : "") +
+      `- Thời gian: ${period.dataset.vi || period.text}\n` +
+      `- Lịch trình quan tâm: ${plan(P.vi.itinerary)}`;
+    if (P.lang === "en") {
+      msg =
+        `Hello Pà Cò, I am ${name}. I would like to receive the village guide & homestay list.\n` +
+        `- People: ${people}\n` +
+        (date ? `- Planned date: ${P.formatDate(date)}\n` : "") +
+        `- Time of year: ${period.text}\n` +
+        `- Itinerary of interest: ${plan(P.itinerary)}\n\n--- Tiếng Việt ---\n${msg}`;
+    }
     P.zalo.send(P.site.hotline.phone, msg);
   });
 

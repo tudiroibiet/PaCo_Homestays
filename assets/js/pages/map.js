@@ -5,7 +5,7 @@
       id: s.id,
       type: "stay",
       name: s.name,
-      sub: `Xóm ${s.hamlet} · ${P.minPrice(s) > 0 ? `từ ${P.money(P.minPrice(s))}/${P.minUnit(s)}` : "giá theo ngày"}`,
+      sub: `${P.t("Xóm {x}", { x: s.hamlet })} · ${P.fromPrice(s)}`,
       coords: s.coords,
       phone: s.phone,
       href: `homestay.html?id=${s.id}`,
@@ -25,7 +25,7 @@
   const state = { type: "all", active: P.param("focus") };
   const frame = P.$("#map");
 
-  const embed = (c, z = 15) => `https://maps.google.com/maps?q=${c.lat},${c.lng}&z=${z}&hl=vi&output=embed`;
+  const embed = (c, z = 15) => `https://maps.google.com/maps?q=${c.lat},${c.lng}&z=${z}&hl=${P.lang}&output=embed`;
 
   function show(id) {
     const p = places.find((x) => x.id === id);

@@ -44,9 +44,9 @@
     ${P.media({ image: item.image, alt: item.title, tone: item.tone, cls: "market-banner" })}
     ${
       (item.gallery || []).length > 1
-        ? `<div class="thumb-strip" aria-label="Ảnh ${P.esc(item.title)}">${item.gallery
+        ? `<div class="thumb-strip" aria-label="${P.esc(P.t("Ảnh {x}", { x: item.title }))}">${item.gallery
             .map(
-              (src, i) => `<button type="button" class="thumb ${i === 0 ? "is-active" : ""}" data-src="${P.url(src)}" aria-label="Xem ảnh ${i + 1}">
+              (src, i) => `<button type="button" class="thumb ${i === 0 ? "is-active" : ""}" data-src="${P.url(src)}" aria-label="${P.t("Xem ảnh {n}", { n: i + 1 })}">
                 <img src="${P.url(src)}" alt="" loading="lazy"></button>`
             )
             .join("")}</div>`
@@ -86,7 +86,6 @@
           .map((c) => `<div class="contact-box"><small>Liên hệ đặt trải nghiệm</small><b>${c.name}</b>${P.zalo.phoneLink(c.phone)}</div>`)
           .join("")}
         <a class="btn btn-ghost btn-sm" style="margin-top:14px;width:100%;justify-content:center" href="${P.placeDirections(item)}" target="_blank" rel="noopener">${P.icon("navigation", 16)} Chỉ đường Google Maps</a>
-      </aside>
       </aside>
     </div>
 

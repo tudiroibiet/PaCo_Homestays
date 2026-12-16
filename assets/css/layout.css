@@ -65,6 +65,7 @@
 }
 
 .main-nav a {
+  white-space: nowrap;
   padding: 8px 13px;
   border-radius: 999px;
   font-size: 14.5px;
@@ -92,6 +93,33 @@
 
 .header-actions .menu-toggle {
   display: none;
+}
+
+/* ----- Nút đổi ngôn ngữ VI / EN ----- */
+.lang-switch {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+.lang-switch button {
+  min-width: 38px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 600 13px/1 var(--font-sans);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
 }
 
 /* ----- Menu trượt (điện thoại / máy tính bảng) ----- */
@@ -306,7 +334,7 @@
 }
 
 /* ----- Responsive ----- */
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   .main-nav {
     display: none;
   }

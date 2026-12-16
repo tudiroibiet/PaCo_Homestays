@@ -37,8 +37,12 @@ homestayTestForntend/
     │   │   ├── heritage.js     Điểm đến: thiên nhiên, trải nghiệm, ẩm thực, lễ hội
     │   │   ├── seasons.js      Bốn mùa và lịch 12 tháng
     │   │   └── itinerary.js    Dữ liệu công cụ lên lịch trình
+    │   ├── i18n/               BẢN TIẾNG ANH
+    │   │   ├── en-data.js      Bản dịch nội dung của thư mục data/ (ghép theo id)
+    │   │   └── en-ui.js        Bản dịch menu, nút bấm, chữ trong HTML
     │   ├── core/               Phần dùng chung (thường không cần sửa)
     │   │   ├── utils.js        Hàm tiện ích, sao chép, thông báo
+    │   │   ├── i18n.js         Chuyển ngôn ngữ VI / EN
     │   │   ├── icons.js        Bộ icon SVG
     │   │   ├── media.js        Ảnh / ảnh minh họa tự động
     │   │   ├── zalo.js         Link Zalo, gọi điện, gửi tin nhắn
@@ -57,6 +61,7 @@ homestayTestForntend/
 | Thêm homestay mới | Copy một khối `{ ... }` trong `homestays.js`, đổi `id` thành mã không trùng |
 | Đổi giá phòng | `homestays.js`, mục `rooms` |
 | Thêm hoặc sửa bài di sản | `assets/js/data/heritage.js` |
+| Sửa bản tiếng Anh | `assets/js/i18n/en-data.js` (nội dung) hoặc `en-ui.js` (giao diện) |
 | Đổi màu cả website | `assets/css/variables.css` |
 | Đổi tên hoặc thứ tự menu | `assets/js/core/layout.js`, mảng `NAV` |
 | Sửa nội dung trang Chợ phiên | Sửa thẳng trong `pages/cho-phien.html` (lưu ý mục liên hệ cuối cột phải đang ghi cứng số Zalo) |

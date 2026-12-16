@@ -16,30 +16,30 @@
   const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
   const others = P.homestays.filter((s) => s.id !== stay.id).slice(0, 3);
-  const mapSrc = `https://maps.google.com/maps?q=${stay.coords.lat},${stay.coords.lng}&z=14&hl=vi&output=embed`;
+  const mapSrc = `https://maps.google.com/maps?q=${stay.coords.lat},${stay.coords.lng}&z=14&hl=${P.lang}&output=embed`;
 
   root.innerHTML = `
     <header class="page-head" style="padding-bottom:20px">
       <nav class="breadcrumb"><a href="../index.html">Trang chủ</a><span><a href="luu-tru.html">Lưu trú</a></span><span>${stay.name}</span></nav>
       <div class="detail-title">
         <div>
-          <span class="eyebrow">Xóm ${stay.hamlet} · ${stay.type}</span>
+          <span class="eyebrow">${P.t("Xóm {x}", { x: stay.hamlet })} · ${stay.type}</span>
           <h1 class="h-page">${stay.name}</h1>
         </div>
-        ${stay.rating ? `<span class="tag tag-gold" style="font-size:14px;padding:6px 12px">${P.icon("star", 16)} ${stay.rating} / 5${stay.reviews ? ` (${stay.reviews} đánh giá)` : ""}</span>` : ""}
+        ${stay.rating ? `<span class="tag tag-gold" style="font-size:14px;padding:6px 12px">${P.icon("star", 16)} ${stay.rating} / 5${stay.reviews ? ` ${P.t("({n} đánh giá)", { n: stay.reviews })}` : ""}</span>` : ""}
       </div>
     </header>
 
     <div class="gallery">
       ${P.media({ image: stay.image, alt: stay.name, tone: stay.tone })}
-      ${P.media({ image: stay.gallery?.[0] || "", alt: `${stay.name} — Không gian chung`, tone: "mist", label: "Không gian chung" })}
-      ${P.media({ image: stay.gallery?.[1] || "", alt: `${stay.name} — Cảnh quan`, tone: stay.tone === "tea" ? "earth" : "tea", label: "Cảnh quan" })}
+      ${P.media({ image: stay.gallery?.[0] || "", alt: `${stay.name} — ${P.t("Không gian chung")}`, tone: "mist", label: "Không gian chung" })}
+      ${P.media({ image: stay.gallery?.[1] || "", alt: `${stay.name} — ${P.t("Cảnh quan")}`, tone: stay.tone === "tea" ? "earth" : "tea", label: "Cảnh quan" })}
     </div>
     ${
       stay.gallery && stay.gallery.length > 2
         ? `<div class="gallery-more">${stay.gallery
             .slice(2)
-            .map((img, i) => P.media({ image: img, alt: `${stay.name} — Ảnh ${i + 4}` }))
+            .map((img, i) => P.media({ image: img, alt: `${stay.name} — ${P.t("Ảnh số {n}", { n: i + 4 })}` }))
             .join("")}</div>`
         : ""
     }
@@ -63,7 +63,7 @@
             ${stay.rooms
       .map(
         (r) => `<div class="room-row">
-                  <div><b>${r.name}</b><small>${r.unit === "người" ? `Sức chứa tối đa ${r.capacity} khách` : `Tối đa ${r.capacity} khách / phòng`}</small></div>
+                  <div><b>${r.name}</b><small>${r.unit === "người" ? P.t("Sức chứa tối đa {n} khách", { n: r.capacity }) : P.t("Tối đa {n} khách / phòng", { n: r.capacity })}</small></div>
                   <strong>${r.price > 0 ? `${P.money(r.price)} <small style="display:inline;color:var(--muted);font-weight:400">/ ${r.unit} / đêm</small>` : `<small style="display:inline;color:var(--muted);font-weight:500">Liên hệ (theo ngày)</small>`}</strong>
                 </div>`
       )
@@ -74,7 +74,7 @@
 
         <section class="detail-section">
           <h2>Vị trí</h2>
-          <iframe class="map-frame" src="${mapSrc}" loading="lazy" title="Bản đồ ${stay.name}"></iframe>
+          <iframe class="map-frame" src="${mapSrc}" loading="lazy" title="${P.t("Bản đồ {x}", { x: stay.name })}"></iframe>
           <a class="link-arrow" style="margin-top:12px" target="_blank" rel="noopener"
              href="https://www.google.com/maps/dir/?api=1&destination=${stay.coords.lat},${stay.coords.lng}">
              Chỉ đường bằng Google Maps ${P.icon("external", 16)}</a>
@@ -87,7 +87,7 @@
           <div class="field">
             <label for="room">Loại phòng</label>
             <select class="input" id="room">
-              ${stay.rooms.map((r, i) => `<option value="${i}">${r.name} — ${r.price > 0 ? `${P.money(r.price)}/${r.unit}` : "Giá theo ngày"}</option>`).join("")}
+              ${stay.rooms.map((r, i) => `<option value="${i}">${r.name} — ${r.price > 0 ? `${P.money(r.price)}/${P.t(r.unit)}` : P.t("Giá theo ngày")}</option>`).join("")}
             </select>
           </div>
           <div class="field-row">
@@ -107,7 +107,7 @@
           <p class="field-error" id="booking-error"></p>
           <div class="booking-total" id="booking-total"></div>
           <button class="btn btn-zalo btn-block" type="submit">${P.icon("chat", 18)} Gửi yêu cầu qua Zalo</button>
-          <a class="btn btn-ghost btn-block" href="${P.zalo.tel(stay.phone)}">${P.icon("phone", 18)} Gọi ${P.zalo.format(stay.phone)}</a>
+          <a class="btn btn-ghost btn-block" href="${P.zalo.tel(stay.phone)}">${P.icon("phone", 18)} ${P.t("Gọi {x}", { x: P.zalo.format(stay.phone) })}</a>
         </form>
 
         <div class="host-box">
@@ -146,7 +146,7 @@
 
     // Số phòng cần (với phòng riêng) hoặc số người (với ngủ chung)
     const qty = room.unit === "người" ? guests : Math.ceil(guests / room.capacity);
-    if (!error && room.unit === "người" && guests > room.capacity) error = `Loại này nhận tối đa ${room.capacity} khách.`;
+    if (!error && room.unit === "người" && guests > room.capacity) error = P.t("Loại này nhận tối đa {n} khách.", { n: room.capacity });
 
     $err.textContent = error;
     const total = error ? 0 : room.price * qty * nights;
@@ -154,9 +154,9 @@
     P.$("#booking-total").innerHTML = error
       ? `<div class="muted">Chọn ngày hợp lệ để xem tạm tính.</div>`
       : room.price > 0
-        ? `<div><span>${P.money(room.price)} × ${qty} ${room.unit} × ${nights} đêm</span><span>${P.money(total)}</span></div>
+        ? `<div><span>${P.t("{price} × {qty} {unit} × {n} đêm", { price: P.money(room.price), qty, unit: room.unit, n: nights })}</span><span>${P.money(total)}</span></div>
            <div class="total"><span>Tạm tính</span><span>${P.money(total)}</span></div>`
-        : `<div><span>${qty} ${room.unit} × ${nights} đêm (giá theo ngày)</span><span>Liên hệ Zalo</span></div>`;
+        : `<div><span>${P.t("{qty} {unit} × {n} đêm (giá theo ngày)", { qty, unit: room.unit, n: nights })}</span><span>Liên hệ Zalo</span></div>`;
 
     return { room, guests, nights, qty, total, error };
   }
@@ -177,14 +177,26 @@
     e.preventDefault();
     const r = calc();
     if (r.error) return;
-    const msg =
-      `Chào ${stay.host}, em muốn đặt phòng tại ${stay.name}:\n` +
-      `- Loại phòng: ${r.room.name}\n` +
-      `- Nhận phòng: ${P.formatDate($in.value)}\n` +
-      `- Trả phòng: ${P.formatDate($out.value)} (${r.nights} đêm)\n` +
+    // Chủ nhà đọc tiếng Việt nên phần tiếng Việt luôn dùng dữ liệu gốc
+    const vi = P.vi.homestays.find((s) => s.id === stay.id);
+    let msg =
+      `Chào ${vi.host}, em muốn đặt phòng tại ${vi.name}:\n` +
+      `- Loại phòng: ${vi.rooms[$room.value].name}\n` +
+      `- Nhận phòng: ${P.formatDate($in.value, "vi")}\n` +
+      `- Trả phòng: ${P.formatDate($out.value, "vi")} (${r.nights} đêm)\n` +
       `- Số khách: ${r.guests}\n` +
-      `- Tạm tính trên web: ${r.room.price > 0 ? P.money(r.total) : "Liên hệ báo giá (thay đổi theo ngày)"}\n` +
+      `- Tạm tính trên web: ${r.room.price > 0 ? P.money(r.total, "vi") : "Liên hệ báo giá (thay đổi theo ngày)"}\n` +
       `Anh/chị kiểm tra giúp em còn phòng không ạ?`;
+    if (P.lang === "en") {
+      msg =
+        `Hello ${stay.host}, I would like to book a room at ${stay.name}:\n` +
+        `- Room type: ${r.room.name}\n` +
+        `- Check-in: ${P.formatDate($in.value)}\n` +
+        `- Check-out: ${P.formatDate($out.value)} (${r.nights} night${r.nights === 1 ? "" : "s"})\n` +
+        `- Guests: ${r.guests}\n` +
+        `- Website estimate: ${r.room.price > 0 ? P.money(r.total) : "Please quote (price varies by date)"}\n` +
+        `Could you please check if a room is available?\n\n--- Tiếng Việt ---\n${msg}`;
+    }
     P.zalo.send(stay.phone, msg);
   });
 })(window.PACO);

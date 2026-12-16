@@ -45,8 +45,9 @@ Trang chủ (index.html)
 
 Điều hướng dùng chung cho mọi trang (sinh từ `assets/js/core/layout.js`):
 
-- **Máy tính:** thanh menu trên đầu đủ 7 mục và nút "Đặt homestay".
+- **Máy tính (trên 1200px):** thanh menu trên đầu đủ 7 mục và nút "Đặt homestay".
 - **Điện thoại (≤ 760px):** thanh công cụ dưới đáy gồm Trang chủ · Điểm đến · Lưu trú · Hành trình · Bản đồ · Menu. Nút Menu mở ngăn kéo chứa đủ 7 mục.
+- **Đổi ngôn ngữ:** nút **VI | EN** trên header ở mọi trang, cả máy tính và điện thoại. Lựa chọn được nhớ trong trình duyệt. Link thêm `?lang=en` mở thẳng bản tiếng Anh.
 - **Mọi trang:** nút Zalo nổi ở góc phải dưới, nhắn tới hotline chung.
 
 ## 4. Chức năng từng trang
@@ -163,7 +164,16 @@ Toàn bộ nội dung động nằm trong `assets/js/data/`, dạng mảng hoặ
 - `seasons.js`: 4 mùa (`id`, `name`, `months`, `temp`, `title`, `desc`, `highlights`, `tip`, `tone`, `image`) và `monthCalendar` (12 tháng, mỗi tháng một mảng `tags`).
 - `itinerary.js`: `durations` (khung ngày và giờ), `focuses` (hoạt động theo trọng tâm), `market` (hoạt động khi có hoặc không có chợ phiên).
 
-### 5.5. Ảnh
+### 5.5. Bản tiếng Anh
+
+Tiếng Việt là bản gốc, bản tiếng Anh nằm trong `assets/js/i18n/`:
+
+- `en-data.js`: bản dịch nội dung của các file trong `data/`, ghép theo `id`; mảng ghép theo thứ tự. Giá, ảnh, số Zalo, tọa độ luôn lấy từ file tiếng Việt.
+- `en-ui.js`: bản dịch chữ giao diện và chữ trong HTML, tra theo nguyên câu tiếng Việt.
+
+Câu chưa có bản dịch sẽ hiện tiếng Việt. Khi sửa nội dung tiếng Việt, cần sửa bản tiếng Anh tương ứng.
+
+### 5.6. Ảnh
 
 ```
 assets/images/
@@ -185,6 +195,8 @@ Zalo không cho điền sẵn nội dung tin nhắn qua link, nên web làm như
 3. Khách bấm **Sao chép & mở Zalo**: web chép tin nhắn vào bộ nhớ tạm rồi mở `https://zalo.me/<số>`.
 4. Khách dán vào khung chat và gửi.
 
+Ở bản tiếng Anh, tin nhắn soạn sẵn gồm cả tiếng Anh và tiếng Việt để chủ nhà đọc được.
+
 Ngoài ra, mọi số điện thoại hiển thị đều là link mở Zalo, và có nút gọi điện (`tel:`). Tài khoản Zalo của chủ nhà cần cho phép người lạ nhắn tin.
 
 ## 7. Yêu cầu phi chức năng
@@ -205,11 +217,12 @@ Ngoài ra, mọi số điện thoại hiển thị đều là link mở Zalo, v�
 index.html, pages/*.html     Khung trang; <body data-page="..."> quyết định mục menu đang sáng
 assets/css/                  variables → base → layout → components → pages
 assets/js/data/              Dữ liệu nội dung
-assets/js/core/              Phần dùng chung: utils, icons, media, zalo, cards, layout
+assets/js/i18n/              Bản dịch tiếng Anh
+assets/js/core/              Phần dùng chung: utils, i18n, icons, media, zalo, cards, layout
 assets/js/pages/             Code riêng từng trang
 ```
 
-Thứ tự nạp script trên mỗi trang: **data → core → layout.js → script của trang**. `layout.js` chèn header, menu, thanh công cụ dưới đáy, footer và nút Zalo vào mọi trang.
+Thứ tự nạp script trên mỗi trang: **data → utils.js → i18n → core còn lại → layout.js → script của trang**. `layout.js` chèn header, menu, thanh công cụ dưới đáy, footer và nút Zalo vào mọi trang.
 
 ## 9. Giới hạn và việc còn tồn đọng
 
@@ -223,6 +236,6 @@ Thứ tự nạp script trên mỗi trang: **data → core → layout.js → scr
 
 1. Thêm trang quản trị đơn giản, hoặc lấy dữ liệu từ Google Sheets để chủ nhà tự cập nhật giá và phòng.
 2. Thêm lịch phòng trống và xác nhận đặt phòng.
-3. Thêm phiên bản tiếng Anh cho khách quốc tế.
+3. Nhờ người bản ngữ hiệu đính bản tiếng Anh; thêm ngôn ngữ khác nếu có nhu cầu.
 4. Thêm đánh giá của khách sau chuyến đi.
 5. Đưa lên hosting có tên miền riêng và gắn công cụ thống kê truy cập.

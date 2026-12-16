@@ -22,7 +22,7 @@ window.PACO = window.PACO || {};
 
     // Số điện thoại dạng link — bấm vào mở Zalo
     phoneLink: (phone, extraCls = "") =>
-      `<a class="zalo-phone ${extraCls}" href="${P.zalo.link(phone)}" target="_blank" rel="noopener" title="Nhắn Zalo ${P.zalo.format(phone)}">
+      `<a class="zalo-phone ${extraCls}" href="${P.zalo.link(phone)}" target="_blank" rel="noopener" title="${P.t("Nhắn Zalo {x}", { x: P.zalo.format(phone) })}">
         <span class="zalo-badge">Zalo</span><span>${P.zalo.format(phone)}</span></a>`,
 
     // Hiện hộp thoại xem trước tin nhắn -> sao chép -> mở Zalo

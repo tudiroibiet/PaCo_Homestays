@@ -9,8 +9,9 @@ window.PACO = window.PACO || {};
   P.esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // 450000 -> "450.000đ"
-  P.money = (n) => Number(n).toLocaleString("vi-VN") + "đ";
+  // 450000 -> "450.000đ" (bản tiếng Anh: "450,000 VND")
+  P.money = (n, lang = P.lang) =>
+    lang === "en" ? Number(n).toLocaleString("en-US") + " VND" : Number(n).toLocaleString("vi-VN") + "đ";
 
   // Lấy tham số trên đường dẫn: homestay.html?id=abc -> P.param("id") = "abc"
   P.param = (key) => new URLSearchParams(location.search).get(key);
@@ -19,12 +20,15 @@ window.PACO = window.PACO || {};
   P.root = () => document.body.dataset.root || ".";
   P.url = (path) => P.root() + "/" + path;
 
+  P.monthEn = (m) => "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m - 1];
+
   P.pad2 = (n) => String(n).padStart(2, "0");
 
-  // "2026-12-20" -> "20/12/2026"
-  P.formatDate = (iso) => {
+  // "2026-12-20" -> "20/12/2026" (bản tiếng Anh: "20 Dec 2026")
+  P.formatDate = (iso, lang = P.lang) => {
     if (!iso) return "";
     const [y, m, d] = iso.split("-");
+    if (lang === "en") return `${Number(d)} ${P.monthEn(m)} ${y}`;
     return `${d}/${m}/${y}`;
   };
 

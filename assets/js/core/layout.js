@@ -38,6 +38,14 @@ window.PACO = window.PACO || {};
       </a>
       <nav class="main-nav" aria-label="Menu chính">${navLinks}</nav>
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Ngôn ngữ / Language">
+          ${[["vi", "Tiếng Việt"], ["en", "English"]]
+            .map(
+              ([k, name]) =>
+                `<button type="button" data-lang="${k}" lang="${k}" aria-label="${name}" aria-pressed="${k === P.lang}">${k.toUpperCase()}</button>`
+            )
+            .join("")}
+        </div>
         <a class="btn btn-primary btn-sm header-cta" href="${P.url("pages/luu-tru.html")}">${P.icon("bed", 18)}Đặt homestay</a>
         <button class="icon-btn menu-toggle" type="button" aria-label="Mở menu">${P.icon("menu", 22)}</button>
       </div>
@@ -113,6 +121,9 @@ window.PACO = window.PACO || {};
 
   document.body.insertAdjacentHTML("afterbegin", header + drawer);
   document.body.insertAdjacentHTML("beforeend", footer + tabbar + floatZalo);
+
+  // ----- Đổi ngôn ngữ -----
+  P.$$(".lang-switch button").forEach((b) => b.addEventListener("click", () => P.setLang(b.dataset.lang)));
 
   // ----- Mở / đóng menu -----
   const drawerEl = P.$(".drawer");

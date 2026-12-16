@@ -5,7 +5,7 @@
 
   const filterEl = P.$("#hamlet-filter");
   filterEl.innerHTML = [`<button class="chip is-active" data-hamlet="all">Tất cả</button>`]
-    .concat(hamlets.map((h) => `<button class="chip" data-hamlet="${h}">Xóm ${h}</button>`))
+    .concat(hamlets.map((h) => `<button class="chip" data-hamlet="${h}">${P.t("Xóm {x}", { x: h })}</button>`))
     .join("");
 
   function render() {
@@ -21,7 +21,7 @@
     if (state.sort === "price-desc") list = [...list].sort(byPrice(-1));
     if (state.sort === "rating") list = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0));
 
-    P.$("#result-count").textContent = `${list.length} homestay`;
+    P.$("#result-count").textContent = P.t("{n} homestay", { n: list.length });
     P.$("#stay-list").innerHTML = list.length
       ? list.map(P.stayCard).join("")
       : `<div class="empty" style="grid-column:1/-1">Chưa có homestay nào ở xóm này.</div>`;
