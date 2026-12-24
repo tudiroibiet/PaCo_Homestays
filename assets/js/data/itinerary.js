@@ -15,61 +15,35 @@ PACO.itinerary = {
 
   durations: {
     "2n1d": {
-      label: "2 ngày 1 đêm",
+      label: "2 ngày 1 đêm (Thứ 7 – Chủ Nhật)",
       days: [
         {
-          title: "Hà Nội — Đèo Thung Khe — Nhập bản Pà Cò",
+          title: "Khám phá thiên nhiên và văn hóa bản Mông",
           items: [
-            { time: "07:00", title: "Khởi hành theo Quốc lộ 6", desc: "Di chuyển từ Hà Nội qua Lương Sơn – dốc Cun – đèo Thung Khe (Đèo Đá Trắng), dừng chân ngắm thung lũng Mai Châu." },
-            { time: "11:30", title: "Đến xã Pà Cò & nhận phòng homestay", desc: "Nhận nhà nghỉ cộng đồng tại xóm Chà Đáy hoặc Pà Khôm, thưởng thức bữa trưa với gà bản, rau cải mèo và xôi nếp nương." },
-            { time: "14:30", focus: "d1pm" },
-            { time: "19:00", title: "Bữa tối bên bếp lửa & giao lưu văn nghệ", desc: "Thưởng thức lẩu cá tầm hoặc thịt lợn bản nướng mắc khén, nhấp chén rượu ngô men lá giữa tiết trời se lạnh 12–16°C." },
+            { time: "07:30", title: "Khởi hành từ Hà Nội đến Pà Cò", desc: "Xuất phát bằng ô tô du lịch từ Hà Nội, có dừng nghỉ ngơi giữa các trạm trên hành trình." },
+            { time: "11:00", title: "Đến Pà Cò & ăn trưa đặc sản địa phương", desc: "Thưởng thức mâm cơm bản địa với gà bản, lợn bản, cải mèo và các món ăn truyền thống." },
+            { time: "12:30", title: "Nhận phòng homestay và nghỉ ngơi", desc: "Nhận phòng tại homestay cộng đồng (Y Múa, A La, Y Sao hoặc Pà Cò Home) và nghỉ ngơi thư giãn." },
+            { time: "13:30", title: "Tham quan bản làng", desc: "Tìm hiểu kiến trúc nhà ở truyền thống và nhịp sống sinh hoạt thường ngày của người dân bản địa." },
+            { time: "15:00", title: "Trải nghiệm nghề truyền thống", desc: "Trực tiếp tham gia thêu thổ cẩm, vẽ sáp ong và nhuộm chàm cùng nghệ nhân, tự tay làm sản phẩm lưu niệm mang về." },
+            { time: "17:00", title: "Giao lưu & tìm hiểu văn hóa địa phương", desc: "Trò chuyện, kết nối cùng người dân bản địa và tìm hiểu phong tục tập quán người Mông." },
+            { time: "18:30", title: "Ăn tối với ẩm thực vùng cao", desc: "Thưởng thức ẩm thực đặc trưng vùng cao như thắng cố, mèn mén, thịt nướng và rượu ngô." },
+            { time: "20:00", title: "Giao lưu văn nghệ & đốt lửa trại", desc: "Thưởng thức văn nghệ bản địa, nghe kể chuyện về phong tục tập quán, văn hóa người Mông bên bếp lửa trại." },
+            { time: "22:00", title: "Nghỉ ngơi", desc: "Nghỉ đêm tại homestay cộng đồng giữa không gian yên tĩnh của núi rừng." },
           ],
         },
         {
-          title: "Săn biển mây bình minh",
-          titleMarket: "Săn biển mây bình minh — Chợ phiên Pà Cò",
+          title: "Trải nghiệm thiên nhiên và bản làng",
+          titleMarket: "Trải nghiệm thiên nhiên và chợ phiên Pà Cò",
           items: [
-            { time: "05:30", title: "Đón bình minh trên biển mây Hang Kia – Pà Cò", desc: "Lên điểm ngắm mây sớm trước khi mặt trời mọc, chiêm ngưỡng thung lũng mây cuộn giữa các đỉnh núi đá vôi." },
-            { time: "07:15", market: true },
-            { time: "09:30", focus: "d2am" },
-            { time: "11:30", title: "Ăn trưa & thu xếp hành lý", desc: "Dùng bữa trưa địa phương, mua chè Shan Tuyết hoặc khăn thổ cẩm làm quà trước khi tạm biệt gia chủ." },
-            { time: "13:30", title: "Khởi hành về Hà Nội", desc: "Theo Quốc lộ 6 trở về đồng bằng, có thể ghé thung lũng Mai Châu hoặc đèo Thung Khe chụp ảnh." },
-          ],
-        },
-      ],
-    },
-
-    "3n2d": {
-      label: "3 ngày 2 đêm",
-      days: [
-        {
-          title: "Hà Nội — Đèo Thung Khe — Nhập bản Pà Cò",
-          items: [
-            { time: "07:00", title: "Khởi hành theo Quốc lộ 6", desc: "Di chuyển từ Hà Nội qua Lương Sơn – dốc Cun – đèo Thung Khe (Đèo Đá Trắng), dừng chân ngắm thung lũng Mai Châu." },
-            { time: "11:30", title: "Đến xã Pà Cò & nhận phòng homestay", desc: "Nhận phòng, ăn trưa cùng gia chủ và nghỉ ngơi làm quen với khí hậu vùng cao." },
-            { time: "14:30", focus: "d1pm" },
-            { time: "19:00", title: "Bữa tối bên bếp lửa", desc: "Thưởng thức gà bản, cải mèo luộc và rượu ngô men lá cùng gia đình chủ nhà." },
-          ],
-        },
-        {
-          title: "Một ngày sống cùng bản",
-          titleMarket: "Biển mây — Chợ phiên — Một ngày sống cùng bản",
-          items: [
-            { time: "05:30", title: "Đón bình minh trên biển mây", desc: "Lên điểm ngắm mây sớm, mang theo áo ấm và đèn pin." },
-            { time: "07:15", market: true },
-            { time: "09:30", focus: "d2am" },
-            { time: "14:00", focus: "d2pm" },
-            { time: "19:00", title: "Đêm văn nghệ khèn Mông & lửa trại", desc: "Giao lưu múa khèn, hát giao duyên cùng thanh niên trong bản." },
-          ],
-        },
-        {
-          title: "Đồi chè — Mai Châu — Hà Nội",
-          items: [
-            { time: "06:30", focus: "d3am" },
-            { time: "10:30", title: "Trả phòng & mua quà", desc: "Mua chè Shan Tuyết, mật ong bạc hà hoặc khăn thổ cẩm vẽ sáp ong." },
-            { time: "12:00", title: "Ăn trưa tại thung lũng Mai Châu", desc: "Dừng chân ở bản Lác hoặc bản Poom Coọng, thưởng thức cơm lam, cá suối nướng." },
-            { time: "14:00", title: "Khởi hành về Hà Nội", desc: "Theo Quốc lộ 6, dự kiến về đến Hà Nội khoảng 17:30." },
+            { time: "05:30", title: "Thức dậy, ngắm bình minh và săn mây", desc: "Lên điểm ngắm cảnh đón bình minh và săn biển mây buổi sớm (tùy điều kiện thời tiết)." },
+            { time: "07:00", title: "Ăn sáng tại homestay", desc: "Dùng bữa sáng ấm nóng tại homestay trước khi bắt đầu hành trình buổi sáng." },
+            { time: "08:00", market: true },
+            { time: "09:30", title: "Tham quan khu vực Cổng trời Pà Cò", desc: "Chụp ảnh lưu niệm, ngắm toàn cảnh núi non trùng điệp và thung lũng Pà Cò." },
+            { time: "10:30", title: "Tham quan đồi chè & sản xuất nông nghiệp", desc: "Khám phá cảnh quan đồi chè Shan Tuyết, vườn cây hoặc khu vực sản xuất nông nghiệp phù hợp mùa vụ." },
+            { time: "11:30", title: "Ăn trưa và nghỉ ngơi", desc: "Dùng bữa trưa địa phương và thu xếp hành lý tại homestay." },
+            { time: "13:00", title: "Mua sắm các sản phẩm thủ công tại địa phương", desc: "Chọn mua sản phẩm thổ cẩm, đồ thủ công và đặc sản địa phương trực tiếp từ người dân." },
+            { time: "14:00", title: "Khởi hành trở về Hà Nội", desc: "Lên xe trở về Hà Nội theo tuyến đường Quốc lộ 6." },
+            { time: "17:30", title: "Kết thúc chuyến hành trình", desc: "Về đến Hà Nội, kết thúc tour 2 ngày 1 đêm khám phá bản sắc Mông tại Pà Cò." },
           ],
         },
       ],
@@ -107,7 +81,7 @@ PACO.itinerary = {
   },
 
   market: {
-    yes: { title: "Hòa mình vào Chợ phiên Pà Cò (Chủ Nhật)", desc: "Dạo bước giữa sắc xanh chàm rực rỡ, thưởng thức thắng cố, bánh giầy nếp nương và mua nông sản sạch từ người dân." },
-    no: { title: "Ăn sáng & dạo quanh bản", desc: "Thưởng thức bánh ngô, trứng gà đồi và đi bộ quanh xóm, ghé thăm các gia đình người Mông." },
+    yes: { title: "Tham quan chợ phiên Pà Cò (Chủ Nhật)", desc: "Tìm hiểu hoạt động mua bán, trao đổi nông sản, hàng thủ công và giao lưu văn hóa đặc sắc của người dân vùng cao." },
+    no: { title: "Hoạt động trải nghiệm tại bản làng", desc: "Thay thế bằng tham quan bản làng, đồi chè hoặc giao lưu văn hóa cùng người dân địa phương." },
   },
 };

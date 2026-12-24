@@ -8,10 +8,6 @@
     .map(([k, d]) => `<button type="button" data-duration="${k}">${d.label}</button>`)
     .join("");
 
-  P.$("#focus").innerHTML = Object.entries(data.focuses)
-    .map(([k, f]) => `<button type="button" class="chip" data-focus="${k}">${f.label}</button>`)
-    .join("");
-
   // ----- Ghép lịch trình từ dữ liệu -----
   function buildPlan(data = P.itinerary) {
     const tpl = data.durations[state.duration];
@@ -30,9 +26,7 @@
   function planToText(lang = P.lang) {
     const en = lang === "en";
     const src = en ? P.itinerary : P.vi.itinerary;
-    const head =
-      `${en ? "PÀ CÒ ITINERARY" : "LỊCH TRÌNH PÀ CÒ"} — ${src.durations[state.duration].label.toUpperCase()}\n` +
-      `${en ? "Focus" : "Trọng tâm"}: ${src.focuses[state.focus].label}`;
+    const head = `${en ? "PÀ CÒ TOUR" : "TOUR PÀ CÒ"} — ${src.durations[state.duration].label.toUpperCase()}`;
     const days = buildPlan(src)
       .map((d, i) => `\n${en ? "Day" : "Ngày"} ${P.pad2(i + 1)}: ${d.title}\n` + d.items.map((it) => `  ${it.time}  ${it.title}`).join("\n"))
       .join("\n");
@@ -41,7 +35,6 @@
 
   function render() {
     P.$$("#duration button").forEach((b) => b.classList.toggle("is-active", b.dataset.duration === state.duration));
-    P.$$("#focus .chip").forEach((b) => b.classList.toggle("is-active", b.dataset.focus === state.focus));
 
     P.$("#plan-sub").textContent = `${data.durations[state.duration].label.toUpperCase()} · ${P.t("TỪ HÀ NỘI ({x})", { x: data.fromHanoi })}`;
 
@@ -77,10 +70,10 @@
       );
     }
 
-    // Gợi ý homestay hợp với trọng tâm
-    const picks = P.homestays.filter((s) => s.suits.includes(state.focus)).slice(0, 3);
+    // Gợi ý homestay cộng đồng
+    const picks = P.homestays.slice(0, 4);
     P.$("#plan-suggest").innerHTML = `
-      <h3>${P.t("Homestay phù hợp với “{x}”", { x: data.focuses[state.focus].label })}</h3>
+      <h3>${P.lang === "en" ? "Suggested community homestays" : "Homestay cộng đồng gợi ý"}</h3>
       ${picks
         .map(
           (s) => `<div class="suggest-row">
@@ -95,10 +88,6 @@
   P.$("#duration").addEventListener("click", (e) => {
     const b = e.target.closest("[data-duration]");
     if (b) (state.duration = b.dataset.duration), render();
-  });
-  P.$("#focus").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-focus]");
-    if (b) (state.focus = b.dataset.focus), render();
   });
   P.$("#market").addEventListener("change", (e) => {
     state.market = e.target.checked;
@@ -131,7 +120,7 @@
     }
     P.$("#g-error").textContent = "";
 
-    const plan = (d) => `${d.durations[state.duration].label}, ${d.focuses[state.focus].label}`;
+    const plan = (d) => `${d.durations[state.duration].label}`;
     let msg =
       `Chào Pà Cò, mình là ${name}. Mình muốn nhận cẩm nang điểm bản & danh sách homestay.\n` +
       `- Số người: ${people}\n` +

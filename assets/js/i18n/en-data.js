@@ -392,60 +392,35 @@ PACO.EN_DATA = {
   itinerary: {
     durations: {
       "2n1d": {
-        label: "2 days 1 night",
+        label: "2 days 1 night (Sat – Sun)",
         days: [
           {
-            title: "Hanoi — Thung Khe Pass — Arrive in Pà Cò",
+            title: "Explore nature and Hmong village culture",
             items: [
-              { title: "Depart along Highway 6", desc: "Travel from Hanoi via Lương Sơn, Cun Slope and Thung Khe Pass (White Stone Pass), stopping to admire the Mai Châu valley." },
-              { title: "Arrive in Pà Cò & check in to your homestay", desc: "Check in to a community homestay in Chà Đáy or Pà Khôm hamlet and enjoy a lunch of village chicken, Hmong mustard greens and upland sticky rice." },
-              {},
-              { title: "Fireside dinner & cultural exchange", desc: "Enjoy sturgeon hotpot or grilled village pork with mắc khén wild pepper, and sip corn wine in the cool 12–16°C air." },
+              { title: "Depart from Hanoi to Pà Cò", desc: "Travel by tour coach from Hanoi with rest stops along the way." },
+              { title: "Arrive in Pà Cò & local lunch", desc: "Enjoy a local lunch with village chicken, local pork, Hmong mustard greens and traditional dishes." },
+              { title: "Check in to homestay & rest", desc: "Check in to a community homestay (Y Múa, A La, Y Sao or Pà Cò Home) and relax." },
+              { title: "Village walk", desc: "Explore traditional house architecture and daily life in the community." },
+              { title: "Traditional craft workshop", desc: "Try brocade embroidery, beeswax batik and indigo dyeing with local artisans and make a souvenir to take home." },
+              { title: "Cultural exchange", desc: "Meet and talk with local residents to learn about Hmong customs and traditions." },
+              { title: "Highland dinner", desc: "Savor highland specialties such as thắng cố, mèn mén, grilled pork and corn wine." },
+              { title: "Cultural night & campfire", desc: "Enjoy local performances and hear stories about Hmong customs around the campfire." },
+              { title: "Rest", desc: "Overnight at the community homestay in the quiet mountain air." },
             ],
           },
           {
-            title: "Sunrise above the clouds",
-            titleMarket: "Sunrise above the clouds — Pà Cò Sunday market",
+            title: "Nature & village life",
+            titleMarket: "Nature & Pà Cò Sunday market",
             items: [
-              { title: "Sunrise over the clouds of Hang Kia – Pà Cò", desc: "Reach the viewpoint before sunrise and watch the clouds swirl between limestone peaks." },
+              { title: "Sunrise & cloud hunting", desc: "Head to the viewpoint for sunrise and morning clouds (weather permitting)." },
+              { title: "Breakfast at the homestay", desc: "Have a warm breakfast before the morning activities." },
               {},
-              {},
-              { title: "Lunch & packing", desc: "Have a local lunch and buy Shan Tuyết tea or a brocade scarf as a gift before saying goodbye to your hosts." },
-              { title: "Depart for Hanoi", desc: "Return along Highway 6, with optional photo stops in the Mai Châu valley or at Thung Khe Pass." },
-            ],
-          },
-        ],
-      },
-      "3n2d": {
-        label: "3 days 2 nights",
-        days: [
-          {
-            title: "Hanoi — Thung Khe Pass — Arrive in Pà Cò",
-            items: [
-              { title: "Depart along Highway 6", desc: "Travel from Hanoi via Lương Sơn, Cun Slope and Thung Khe Pass (White Stone Pass), stopping to admire the Mai Châu valley." },
-              { title: "Arrive in Pà Cò & check in to your homestay", desc: "Check in, have lunch with your hosts and rest while you get used to the highland climate." },
-              {},
-              { title: "Fireside dinner", desc: "Enjoy village chicken, boiled Hmong mustard greens and corn wine with your host family." },
-            ],
-          },
-          {
-            title: "A day of village life",
-            titleMarket: "Clouds — Sunday market — A day of village life",
-            items: [
-              { title: "Sunrise above the clouds", desc: "Reach the viewpoint early. Bring warm clothes and a torch." },
-              {},
-              {},
-              {},
-              { title: "Khèn music night & campfire", desc: "Join khèn dances and love duets with the young people of the village." },
-            ],
-          },
-          {
-            title: "Tea hills — Mai Châu — Hanoi",
-            items: [
-              {},
-              { title: "Check out & buy gifts", desc: "Pick up Shan Tuyết tea, mint honey or a beeswax-batik scarf." },
-              { title: "Lunch in the Mai Châu valley", desc: "Stop at Lác or Poom Coọng village for bamboo-tube rice and grilled stream fish." },
-              { title: "Depart for Hanoi", desc: "Follow Highway 6, arriving in Hanoi at around 17:30." },
+              { title: "Visit Pà Cò Heaven's Gate", desc: "Take photos and admire the panoramic mountain ridges and valley." },
+              { title: "Tea hills & local farming", desc: "Visit Shan Tuyết tea hills, orchards or seasonal farming areas." },
+              { title: "Lunch & rest", desc: "Enjoy a local lunch and pack up at the homestay." },
+              { title: "Shop for local handicrafts", desc: "Buy handmade brocade, crafts and local specialties directly from villagers." },
+              { title: "Depart for Hanoi", desc: "Return to Hanoi along Highway 6." },
+              { title: "End of tour", desc: "Arrive back in Hanoi, concluding the 2-day 1-night Hmong heritage tour in Pà Cò." },
             ],
           },
         ],
@@ -481,8 +456,8 @@ PACO.EN_DATA = {
       },
     },
     market: {
-      yes: { title: "Explore Pà Cò Sunday market", desc: "Stroll among brilliant indigo clothes, taste thắng cố and upland sticky rice cakes, and buy fresh produce from local people." },
-      no: { title: "Breakfast & village walk", desc: "Enjoy corn cakes and free-range eggs, then walk around the hamlet and visit Hmong families." },
+      yes: { title: "Explore Pà Cò Sunday market", desc: "Learn about local trading, handmade crafts and cultural exchange in the highlands." },
+      no: { title: "Village cultural activities", desc: "Visit the village, tea hills or join local cultural activities." },
     },
   },
 };
