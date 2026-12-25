@@ -17,6 +17,7 @@
 
   const others = P.homestays.filter((s) => s.id !== stay.id).slice(0, 3);
   const mapSrc = `https://maps.google.com/maps?q=${stay.coords.lat},${stay.coords.lng}&z=14&hl=${P.lang}&output=embed`;
+  const photos = [...new Set([stay.image, ...(stay.gallery || [])].filter(Boolean))];
 
   root.innerHTML = `
     <header class="page-head" style="padding-bottom:20px">
@@ -30,16 +31,14 @@
       </div>
     </header>
 
-    <div class="gallery">
-      ${P.media({ image: stay.image, alt: stay.name, tone: stay.tone })}
-      ${P.media({ image: stay.gallery?.[0] || "", alt: `${stay.name} — ${P.t("Không gian chung")}`, tone: "mist", label: "Không gian chung" })}
-      ${P.media({ image: stay.gallery?.[1] || "", alt: `${stay.name} — ${P.t("Cảnh quan")}`, tone: stay.tone === "tea" ? "earth" : "tea", label: "Cảnh quan" })}
-    </div>
+    ${P.media({ image: photos[0] || "", alt: stay.name, tone: stay.tone, cls: "market-banner" })}
     ${
-      stay.gallery && stay.gallery.length > 2
-        ? `<div class="gallery-more">${stay.gallery
-            .slice(2)
-            .map((img, i) => P.media({ image: img, alt: `${stay.name} — ${P.t("Ảnh số {n}", { n: i + 4 })}` }))
+      photos.length > 1
+        ? `<div class="thumb-strip" aria-label="${P.esc(P.t("Ảnh {x}", { x: stay.name }))}">${photos
+            .map(
+              (src, i) => `<button type="button" class="thumb ${i === 0 ? "is-active" : ""}" data-src="${P.url(src)}" aria-label="${P.t("Xem ảnh {n}", { n: i + 1 })}">
+                <img src="${P.url(src)}" alt="" loading="lazy"></button>`
+            )
             .join("")}</div>`
         : ""
     }
@@ -199,4 +198,16 @@
     }
     P.zalo.send(stay.phone, msg);
   });
+
+  // Bấm ảnh nhỏ để đổi ảnh lớn
+  const strip = P.$(".thumb-strip", root);
+  const banner = P.$(".market-banner img", root);
+  if (strip && banner) {
+    strip.addEventListener("click", (e) => {
+      const b = e.target.closest(".thumb");
+      if (!b) return;
+      banner.src = b.dataset.src;
+      P.$$(".thumb", strip).forEach((x) => x.classList.toggle("is-active", x === b));
+    });
+  }
 })(window.PACO);
