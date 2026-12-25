@@ -112,7 +112,7 @@ PACO.homestays = [
       { name: "Phòng gia đình", unit: "phòng", price: 505000, capacity: 4 },
     ],
     suits: ["san-may", "nghi-duong"],
-    coords: { lat: 20.8159, lng: 105.0074 },
+    coords: { lat: 20.7380762, lng: 104.8859437 },
   },
   {
     id: "homestay-y-mua",
@@ -160,7 +160,7 @@ PACO.homestays = [
       },
     ],
     suits: ["san-may", "sap-ong"],
-    coords: { lat: 20.8159, lng: 105.0074 },
+    coords: { lat: 20.7481854, lng: 104.8827717 },
   },
   {
     id: "medifarm-mai-chau-retreat",
@@ -213,6 +213,6 @@ PACO.homestays = [
       },
     ],
     suits: ["nghi-duong", "sap-ong"],
-    coords: { lat: 20.8096, lng: 105.0272 },
+    coords: { lat: 20.697399, lng: 104.9224814 },
   },
 ];
