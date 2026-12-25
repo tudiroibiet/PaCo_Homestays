@@ -68,7 +68,7 @@ PACO.homestays = [
       },
     ],
     suits: ["sap-ong", "nghi-duong"],
-    coords: { lat: 20.8159, lng: 105.0012 },
+    coords: { lat: 20.7509865, lng: 104.870383 },
   },
   {
     id: "highland-hmong",
