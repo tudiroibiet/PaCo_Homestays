@@ -39,7 +39,7 @@ window.PACO = window.PACO || {};
     return typeof hit === "function" ? hit(vars || {}) : fill(hit, vars);
   };
 
-  const DATA = ["site", "homestays", "heritage", "heritageCategories", "seasons", "monthCalendar", "itinerary"];
+  const DATA = ["site", "homestays", "heritage", "heritageCategories", "cuisine", "seasons", "monthCalendar", "itinerary"];
   P.vi = {};
   DATA.forEach((k) => P[k] && (P.vi[k] = en ? JSON.parse(JSON.stringify(P[k])) : P[k]));
   if (!en) return;

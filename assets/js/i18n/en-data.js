@@ -338,6 +338,96 @@ PACO.EN_DATA = {
         "Enjoy a feast of black pork, free-range chicken and corn wine (green vegetables are avoided during the three main days so that the crops will be free of weeds), and join the spring celebrations among early peach and plum blossom, colourful year-end markets and folk games such as pao throwing, spinning tops and khèn playing.",
       ],
     },
+    "banh-giay": {
+      title: "Bánh Giầy (Pounded Sticky Rice Cake)",
+      place: "Pà Cò, Phú Thọ",
+      schedule: "All year · Festivals, Tết & market days",
+      summary: "Made from steamed upland sticky rice pounded in a stone mortar into smooth, chewy white cakes symbolising abundance and togetherness.",
+      body: [
+        "Bánh giầy is a traditional dish deeply rooted in the culinary identity of the Hmong people in Pà Cò, Phú Thọ. Made from fragrant upland sticky rice, the steamed rice is pounded in a stone mortar until it forms a smooth, elastic and cohesive dough.",
+        "The cakes are usually round and white, symbolising abundance, family reunion and harmony with nature. Beyond everyday meals and festive occasions such as Tết, bánh giầy also reflects the skill, subtlety and beauty of local Hmong traditions.",
+      ],
+    },
+    "xoi-nep-nuong": {
+      title: "Xôi nếp nương (Upland Sticky Rice)",
+      place: "Pà Cò, Phú Thọ",
+      schedule: "All year · Festivals, Tết & family meals",
+      summary: "Grown on hillside terraces and steamed in a wooden steamer until the grains are glossy, fragrant and naturally sweet.",
+      body: [
+        "Upland sticky rice is a signature traditional dish of the Hmong community in Pà Cò, Phú Thọ. It is made from upland glutinous rice cultivated by local villagers on hillside fields.",
+        "After soaking, the rice is steamed in a wooden steamer to produce glossy, chewy grains with a natural sweetness. Often served during festivals, Tết and family gatherings, it also reflects the close bond between the Hmong people, their hillside fields and traditional farming.",
+      ],
+    },
+    "ga-ban-nuong": {
+      title: "Gà bản nướng (Grilled Free-Range Village Chicken)",
+      place: "Pà Cò, Phú Thọ",
+      schedule: "All year · Hosting guests & homestays",
+      summary: "Free-range hill chicken marinated with local mountain spices and charcoal-grilled until the skin is crisp and golden and the meat tender.",
+      body: [
+        "Grilled village chicken is a signature dish in Hmong cuisine in Pà Cò, Phú Thọ. Chickens roam freely on the hillsides, giving the meat a firm texture and naturally sweet flavour.",
+        "After cleaning, the chicken is marinated with local spices and grilled over glowing charcoal until the skin turns crisp and golden brown while the inside stays tender. Often served to welcome guests, it is a highlight of Pà Cò's culinary experience.",
+      ],
+    },
+    "lon-ban-nuong": {
+      title: "Lợn bản nướng (Grilled Local Pork)",
+      place: "Pà Cò, Phú Thọ",
+      schedule: "All year · Festivals, Tết & gatherings",
+      summary: "Traditionally raised local pork with firm meat and crisp crackling, marinated in local herbs and roasted over charcoal.",
+      body: [
+        "Grilled local pork is a rustic dish rich in mountain flavour from Hmong cuisine in Pà Cò, Phú Thọ. Raised in the traditional free-roaming way, the pork is firm, naturally sweet and known for its crisp skin.",
+        "Marinated with local spices and grilled over charcoal until evenly golden and aromatic, it is commonly served at festivals, Tết, family meals or when welcoming honoured guests, reflecting Hmong hospitality.",
+      ],
+    },
+    "thang-co": {
+      title: "Thắng cố (Highland Traditional Stew)",
+      place: "Pà Cò, Phú Thọ",
+      schedule: "Sunday market & festivals",
+      summary: "Slow-simmered in a large wok with meat, offal and mountain spices such as cardamom, cinnamon, star anise and mắc khén pepper.",
+      body: [
+        "Thắng cố is an iconic traditional dish of Hmong culture in Pà Cò, Phú Thọ. Typically prepared from horse or beef meat and offal, it is seasoned with signature mountain spices including black cardamom, cinnamon, star anise and mắc khén wild pepper.",
+        "All ingredients are marinated and simmered together in a large wok until rich and aromatic. Served at festivals, Sunday markets and community gatherings, thắng cố embodies community spirit, connection and Hmong hospitality.",
+      ],
+    },
+  },
+
+  /* =============== ẨM THỰC =============== */
+  cuisine: {
+    "banh-giay": {
+      name: "Bánh Giầy (Pounded Sticky Rice Cake)",
+      tag: "Traditional dish",
+      description:
+        "Bánh giầy is a traditional dish deeply rooted in the culinary identity of the Hmong people in Pà Cò, Phú Thọ. Made from fragrant upland sticky rice, the steamed rice is pounded in a stone mortar until it forms a smooth, elastic dough. Round and white, the cakes symbolise abundance, family reunion and harmony with nature, and are a staple of everyday life and Tết celebrations.",
+    },
+    "xoi-nep-nuong": {
+      name: "Xôi nếp nương (Upland Sticky Rice)",
+      tag: "Hillside speciality",
+      description:
+        "Upland sticky rice is made from glutinous rice grown by local Hmong farmers on hillside terraces in Pà Cò, Phú Thọ. After soaking, it is steamed in a wooden steamer until glossy, chewy and naturally sweet. Often served during festivals, Tết and family meals, it reflects the people's close bond with their hillside fields and traditional farming.",
+    },
+    "ga-ban-nuong": {
+      name: "Gà bản nướng (Grilled Village Chicken)",
+      tag: "Signature grill",
+      description:
+        "Chickens roam freely on the hillsides of Pà Cò, giving the meat a firm texture and sweet flavour. Marinated with local spices and grilled over glowing charcoal until the skin is crisp and golden while the meat inside stays tender, it is a rustic favourite often prepared to welcome guests.",
+    },
+    "lon-ban-nuong": {
+      name: "Lợn bản nướng (Grilled Local Pork)",
+      tag: "Mountain grill",
+      description:
+        "Raised in the traditional free-roaming way, local pork in Pà Cò has firm meat, natural sweetness and crisp crackling. Marinated with local herbs and roasted over charcoal until golden and fragrant, it is a centerpiece of festivals, Tết and warm family gatherings.",
+    },
+    "thang-co": {
+      name: "Thắng cố (Highland Traditional Stew)",
+      tag: "Market & festival dish",
+      description:
+        "Prepared from horse or beef meat and offal simmered in a large wok with mountain spices like black cardamom, cinnamon, star anise and mắc khén pepper, thắng cố offers a rich, unmistakable highland flavour. Commonly shared at markets, festivals and community gatherings, it symbolises togetherness and Hmong hospitality.",
+    },
+    "am-thuc-vung-cao": {
+      name: "Explore highland cuisine",
+      tag: "Speciality feast",
+      description:
+        "Gather around a glowing fire in the cool mountain air to sip leaf-fermented corn wine or homemade plum wine alongside a feast of local specialities: black-bone chicken, crispy grilled pork, boiled Hmong mustard greens, stir-fried forest bamboo shoots, upland sticky rice and steaming hot thắng cố (120,000 – 200,000 VND/person at Pà Cò market or local homestays).",
+    },
   },
 
   /* =============== BỐN MÙA =============== */

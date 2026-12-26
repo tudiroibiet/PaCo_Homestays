@@ -15,6 +15,11 @@ PACO.EN_UI = {
   "Chợ phiên Pà Cò — sáng Chủ Nhật": "Pà Cò Sunday market",
   "Điểm đến — Pà Cò": "Destinations — Pà Cò",
   "Ẩm thực — Pà Cò": "Cuisine — Pà Cò",
+  "Hương vị núi rừng · Văn hóa Mông": "Mountain flavours · Hmong culture",
+  "Ẩm thực truyền thống Pà Cò": "Traditional cuisine of Pà Cò",
+  "Những món ăn mộc mạc gắn liền với nếp sống nương rẫy, phiên chợ vùng cao và lòng hiếu khách của đồng bào người Mông tại Pà Cò, Phú Thọ.":
+    "Rustic dishes tied to upland farming life, highland markets and the hospitality of the Hmong people in Pà Cò, Phú Thọ.",
+  "Xem chi tiết & bản đồ": "View details & map",
   "Lên lịch trình — Pà Cò": "Plan your trip — Pà Cò",
   "Chi tiết homestay — Pà Cò": "Homestay details — Pà Cò",
   "Lưu trú — Homestay Pà Cò": "Stays — Pà Cò homestays",
