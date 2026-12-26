@@ -14,6 +14,7 @@ PACO.EN_UI = {
   "Bốn mùa — Pà Cò": "Four seasons — Pà Cò",
   "Chợ phiên Pà Cò — sáng Chủ Nhật": "Pà Cò Sunday market",
   "Điểm đến — Pà Cò": "Destinations — Pà Cò",
+  "Ẩm thực — Pà Cò": "Cuisine — Pà Cò",
   "Lên lịch trình — Pà Cò": "Plan your trip — Pà Cò",
   "Chi tiết homestay — Pà Cò": "Homestay details — Pà Cò",
   "Lưu trú — Homestay Pà Cò": "Stays — Pà Cò homestays",
@@ -23,6 +24,7 @@ PACO.EN_UI = {
   /* ----- Menu, footer ----- */
   "Khám phá": "Explore",
   "Điểm đến": "Destinations",
+  "Ẩm thực": "Cuisine",
   "Chợ phiên": "Sunday market",
   "Bốn mùa": "Four seasons",
   "Lưu trú": "Stays",

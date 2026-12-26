@@ -11,6 +11,7 @@ window.PACO = window.PACO || {};
   const NAV = [
     { key: "home", label: "Khám phá", href: "index.html", icon: "home" },
     { key: "di-san", label: "Điểm đến", href: "pages/di-san.html", icon: "pin" },
+    { key: "am-thuc", label: "Ẩm thực", href: "pages/am-thuc.html", icon: "bowl" },
     { key: "cho-phien", label: "Chợ phiên", href: "pages/cho-phien.html", icon: "basket" },
     { key: "bon-mua", label: "Bốn mùa", href: "pages/bon-mua.html", icon: "sun" },
     { key: "luu-tru", label: "Lưu trú", href: "pages/luu-tru.html", icon: "bed" },
