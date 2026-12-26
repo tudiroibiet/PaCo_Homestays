@@ -25,6 +25,7 @@
           <div class="cuisine-meta"><span class="mono">${P.pad2(idx + 1)}</span><span class="tag tag-primary">${P.esc(dish.tag)}</span></div>
           <h2>${P.esc(dish.name)}</h2>
           <p>${P.esc(dish.description)}</p>
+          <a class="link-arrow" href="di-san-chi-tiet.html?id=${dish.id}">Xem chi tiết & bản đồ ${P.icon("arrowRight", 16)}</a>
         </div>
       </article>`;
     })

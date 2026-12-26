@@ -66,4 +66,18 @@ PACO.cuisine = [
     description:
       "Thắng cố là món ăn truyền thống mang đậm bản sắc văn hóa ẩm thực của đồng bào dân tộc Mông tại Pà Cò, Phú Thọ. Món ăn thường được chế biến từ thịt và nội tạng gia súc, phổ biến là ngựa hoặc bò, kết hợp với các loại gia vị đặc trưng của vùng núi như thảo quả, quế, hồi và mắc khén. Các nguyên liệu được sơ chế, tẩm ướp rồi ninh trong chảo lớn cho đến khi hòa quyện, tạo nên hương vị béo ngậy, đậm đà và đặc trưng. Thắng cố thường xuất hiện trong các dịp lễ hội, chợ phiên và những buổi gặp gỡ cộng đồng. Không chỉ là món ăn độc đáo, thắng cố còn mang ý nghĩa văn hóa, thể hiện tinh thần cộng đồng, sự gắn kết và nét hiếu khách của người Mông tại Pà Cò.",
   },
+  {
+    id: "am-thuc-vung-cao",
+    name: "Khám phá ẩm thực vùng cao",
+    tag: "Mâm cơm đặc sản",
+    image: "assets/images/heritage/am-thuc-vung-cao/1.jpg",
+    gallery: [
+      "assets/images/heritage/am-thuc-vung-cao/1.jpg",
+      "assets/images/heritage/am-thuc-vung-cao/2.jpg",
+      "assets/images/heritage/am-thuc-vung-cao/3.jpg",
+      "assets/images/heritage/am-thuc-vung-cao/4.jpg",
+    ],
+    description:
+      "Quây quần bên bếp lửa hồng giữa tiết trời se lạnh, nhâm nhi chén rượu ngô men lá hay rượu mận tự ủ cùng mâm cơm đặc sản từ nguyên liệu bản địa: gà xương đen, thịt lợn bản nướng giòn bì, cải mèo luộc, măng rừng xào, xôi nếp nương và bát thắng cố nóng hổi (120.000 – 200.000 VNĐ/người/bữa tại chợ Pà Cò hoặc các homestay).",
+  },
 ];
